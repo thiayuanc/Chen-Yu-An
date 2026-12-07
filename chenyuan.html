@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yuan C. — 陳昱安</title>
+<title>Yuan C. — 陳昱安｜平面設計・影像・互動・VJ 作品集</title>
+<meta name="description" content="陳昱安（Yuan C.）作品集，國立臺北藝術大學新媒體藝術學系。海報設計、視覺設計、影像、互動與 VJ 現場影像作品：540無聲求助手勢、塑膠污染威脅海洋生物、獨特性、境由心起、星際中的時間舞者。">
 <link rel="icon" href="cicon.png">
 <script>
 /* 圖片後備：本機預覽時若同資料夾沒有原站圖片，改從原站讀取 */
@@ -189,6 +190,32 @@ figure.portrait{position:sticky;top:96px;margin:0}
 .case h3 .en{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(20px,2.6vw,36px);color:var(--steel);margin-top:.2em}
 .case .meta{font-family:var(--ui);font-size:14px;line-height:1.7;color:var(--steel);max-width:48ch;margin-bottom:32px}
 .case img{width:100%;margin-bottom:16px}
+.case-info{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 48px;margin-bottom:32px}
+.case-info .meta{margin-bottom:0}
+.case-awards{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:20px 36px;margin-left:auto}
+@media (max-width:760px){.case-info{flex-direction:column;align-items:flex-start}.case-awards{margin-left:0;justify-content:flex-start}}
+.case-awards[hidden]{display:none}
+.case .case-awards img{width:auto;height:44px;margin:0}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.case .gal img{width:100%;margin:0;aspect-ratio:3/4;object-fit:cover}
+.case .gal img.wide{grid-column:1/-1;aspect-ratio:auto}
+@media (max-width:760px){.gal{grid-template-columns:1fr}.case .gal img{aspect-ratio:auto}}
+.wt{margin:0 0 56px;padding-top:32px;border-top:1px solid var(--line)}
+.wt-q{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.6vw,34px);line-height:1.3;margin-bottom:28px}
+.wt-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 56px}
+.wt h4{font-family:var(--ui);font-weight:400;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--signal);margin-bottom:14px}
+.wt section[lang="zh-Hant"] p{font-family:var(--zh);font-size:16px;line-height:2;margin-bottom:1em;text-align:justify}
+.wt section[lang="en"] p{font-family:var(--ui);font-weight:300;font-size:15px;line-height:1.75;color:var(--steel);margin-bottom:1em}
+@media (max-width:760px){.wt-cols{grid-template-columns:1fr}}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.filters[hidden]{display:none}
+.filters button{font-family:var(--ui);font-size:12px;letter-spacing:.04em;color:var(--steel);background:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.filters button sup{font-size:10px;margin-left:4px;font-variant-numeric:tabular-nums;opacity:.7}
+.filters button:hover:not(:disabled){color:var(--bone);border-color:var(--bone)}
+.filters button[aria-pressed="true"]{color:var(--bone);background:var(--signal);border-color:var(--signal)}
+.filters button:disabled{opacity:.35;cursor:default}
+.card[hidden]{display:none}
+
 .close{flex:none;background:none;border:1px solid var(--line);color:var(--bone);font-family:var(--ui);font-size:13px;padding:10px 18px;border-radius:999px;cursor:pointer}
 .close:hover{border-color:var(--signal)}
 
@@ -308,6 +335,7 @@ footer{display:flex;justify-content:space-between;gap:16px;margin-top:120px;padd
       <p class="desc"></p>
     </div>
     <nav class="cat-tabs" aria-label="Work categories 作品分類"></nav>
+    <div class="filters" role="group" aria-label="Filter 篩選" hidden></div>
     <div class="grid"></div>
     <a class="cat-next" href="#"><small>Next 下一個分類</small><span><span class="en"></span><span class="zh"></span></span></a>
   </div>
@@ -319,8 +347,48 @@ footer{display:flex;justify-content:space-between;gap:16px;margin-top:120px;padd
       <h3 id="case-title"><span class="zh"></span><span class="en"></span></h3>
       <button class="close" type="button">Close 關閉</button>
     </div>
-    <p class="meta"></p>
+    <div class="case-info">
+      <p class="meta"></p>
+      <div class="case-awards" aria-label="Awards 獲獎" hidden></div>
+    </div>
+    <!-- 作品說明文字（直接寫在 HTML 裡，搜尋引擎抓得到；新增作品時照樣複製一段 article，data-w 對應 WORKS 的順序） -->
+    <article class="wt" data-w="0" hidden>
+      <p class="wt-q">“The violence at home signal.”</p>
+      <div class="wt-cols">
+        <section lang="zh-Hant"><h4>概念介紹</h4><p>為家庭暴力的呼救信號，時至今日這種危險仍隱藏在你我周遭。</p><p>在疫情之下，許多被綁架在家中的女童、婦女人數持續上升，在特殊情況下被害者可用手勢無聲傳遞求助信號，而透過海報宣導可以讓更多人了解被害者的處境，使他們得以平安獲救。</p><p>此手勢為2020年，由加拿大婦女基金會所發起的「540無聲求助手勢」，三張海報中主體為使用家庭中女性成員（妹妹、媽媽和外婆）的手去做實拍，分別以鎖鏈、童軍繩和透氣膠布作為綑綁、囚禁之代替意象。</p></section>
+        <section lang="en"><h4>Design Concept</h4><p>“The Signal for Help”</p><p>Domestic violence remains a hidden danger that persists around us to this day. During the pandemic, the number of women and young girls trapped in abusive homes continued to rise. In these critical situations, victims can use a silent hand gesture to signal for help. By promoting this through posters, we can raise awareness of their plight and help them be rescued safely.</p><p>This hand gesture is the “Signal for Help” (also known as the 540 gesture), originally launched by the Canadian Women’s Foundation in 2020. The main visuals of this three-poster series feature real photographs of hands belonging to female family members of different generations: a younger sister, a mother, and a grandmother. Chains, scout ropes, and medical tape are used respectively as visual metaphors for binding and imprisonment.</p></section>
+      </div>
+    </article>
+    <article class="wt" data-w="1" hidden>
+      <p class="wt-q">#SeaTheChange</p>
+      <div class="wt-cols">
+        <section lang="zh-Hant"><h4>概念介紹</h4><p>現代社會的海洋除了被污水侵染外，也難逃被「塑化」，許多塑膠也侵入海中，導致許多海洋生物生活海域遭到迫害，包含被塑膠纏繞、將塑膠誤食吞入體內……等。例如：鯨魚因誤食塑膠袋，導致胃袋被塑膠塞滿而長期無法進食。</p><p>本海報為非營利環境倡導組織 Ocean Conservancy 官方網站上的活動，近期因海洋污染加劇，為了保護鯨魚在地球上的生活環境而發起的活動 #SeaTheChange，希望世界各地的人都能響應淨灘和捐款活動。</p></section>
+        <section lang="en"><h4>Design Concept</h4><p>In today’s world, the ocean faces not only sewage pollution but also increasing plastic contamination. Plastics have invaded marine environments, severely impacting ocean life — from entanglement to accidental ingestion. For example, some whales mistakenly swallow plastic bags, which fill their stomachs and prevent them from eating over time.</p><p>This poster was created in support of #SeaTheChange, a global campaign initiated by the non-profit environmental organization Ocean Conservancy. As ocean pollution worsens, the campaign calls for international action — including beach cleanups and donations — to protect whales and preserve their natural habitats on Earth.</p></section>
+      </div>
+    </article>
+    <article class="wt" data-w="2" hidden>
+      <p class="wt-q">“The State of Mind Shapes Reality.”</p>
+      <div class="wt-cols">
+        <section lang="zh-Hant"><h4>概念介紹</h4><p>境由心起，事情之結果取決於心態。畫面中賦予三個新部首的字擁有新的意義：分別為愛、優和忍，這三個正向的詞語失去了部首「心」即成為受、憂和刃，也反映人在經歷崩潰之時，就改變了心境和情境。</p><p>海報中部首心使用紅色毛線、圖釘和幾何物件做處理，分別使用三種不同的幾何物件：三角形、方形和圓形，傳達人心的多樣性。三個字黑色部分皆用粗線條和大塊幾何製作，和心字產生對比，且分別製造裂痕去傳達人心崩塌時的意象。</p></section>
+        <section lang="en"><h4>Design Concept</h4><p>The outcome of any situation often depends on our mindset. In this poster, three characters are given newly created radicals that shift their meanings: 愛 (love) becomes 受 (to endure), 優 becomes 憂 (anxious sorrow), and 忍 (to tolerate) becomes 刃 (blade). Each transformation reflects how a person’s inner collapse can lead to a change in both their mental state and the world around them.</p><p>The red “heart” radical (心) is crafted using yarn, push pins, and geometric shapes — triangle, square, and circle — symbolizing the complexity and diversity of human emotions. The black portions of the three characters are built with thick lines and bold geometric structures, intentionally contrasted with the delicate heart radical. Cracks are added to visually convey the moment when the heart begins to break — when one’s mindset falls apart.</p></section>
+      </div>
+    </article>
+    <article class="wt" data-w="3" hidden>
+      <p class="wt-q">Earth — Moon 384,400 KM</p>
+      <div class="wt-cols">
+        <section lang="zh-Hant"><h4>概念介紹</h4><p>近幾年太空旅行的盛行，讓更多人擁有體驗太空生活的機會，也讓太空人這個神秘的角色使更多人認識；海報中央的畫面呈現了一名太空人穿著璀璨的宇航服，宇航服上嵌入了複雜的符號和圖徽，象徵著他們通過訓練獲得的知識與能力；這些智慧成為了他們在宇宙航行的指南，讓他們能夠熟悉地球與太空中時間的關係，跨入更深緯度的探索。</p><p>太空人在星際間舞動，也象徵他不僅只是在宇宙中探索，更是在時間上跳舞的人，他們的存在連結著地球與另一端遙遠的星際。</p></section>
+        <section lang="en"><h4>Design Concept</h4><p>As space travel has grown in recent years, more people have the chance to experience life beyond Earth, and the once-mysterious figure of the astronaut has become familiar to many. At the centre of the poster, an astronaut wears a dazzling spacesuit inlaid with intricate symbols and insignia, standing for the knowledge and skills earned through training. That knowledge becomes their guide through the cosmos, helping them understand how time on Earth relates to time in space as they reach into deeper dimensions of exploration.</p><p>The astronaut dancing among the stars is not only exploring the universe but also dancing through time. Their presence links Earth with the distant stars on the other side.</p></section>
+      </div>
+    </article>
+    <article class="wt" data-w="4" hidden>
+      <p class="wt-q">“The Uniqueness has Magnetism.”</p>
+      <div class="wt-cols">
+        <section lang="zh-Hant"><h4>概念介紹</h4><p>獨特性具有吸引力。戴著頭盔，卻身穿西裝搭配珍珠項鍊；視線轉向一旁，周遭的人卻全望向自己，獨特的搭配吸引了眾人目光！</p><p>過度關注他人的目光就像給自己戴上一副面具。每個人脾性都是獨一無二的，刻意地去迎合標準，長期以往一定是一種不快樂的狀態，希望每個人有朝一日都能從容堅定地享受自己的特別。</p></section>
+        <section lang="en"><h4>Design Concept</h4><p>Wearing a helmet, dressed in a suit and adorned with a pearl necklace — this bold, unexpected combination draws every gaze, even as the figure looks away. Their uniqueness naturally captures attention.</p><p>This piece speaks to how society’s constant gaze can feel like an invisible mask forced onto us. Everyone has their own unique temperament, but when we constantly try to meet external expectations, it slowly leads to unhappiness.</p><p>This work is a reminder — and a hope — that one day, everyone can embrace their individuality with calm confidence and take pride in being unapologetically themselves.</p></section>
+      </div>
+    </article>
     <img class="c1" alt=""><img class="c2" alt="">
+    <div class="gal"></div>
   </div>
 </div>
 
@@ -349,21 +417,44 @@ const CATS = [
 ];
 
 const WORKS = [
-  {cat:'graphic', zh:'540無聲求助手勢', en:'The Violence at Home — Signal for Help', cover:'cyahomebg02.jpg', detail:'cyaworks-05.jpg',
-   meta:'海報設計／印刷 297×420mm／2022。手部攝影、金屬鍊、傘繩、醫療膠帶與數位合成。以加拿大婦女基金會推廣的「無聲求助手勢」為題，讓更多人看懂這個手勢。',
-   metaEn:'Poster design, print 297×420mm, 2022. Hand photography, metal chain, paracord, medical tape and digital compositing, built around the Signal for Help gesture so more people can recognise it.'},
-  {cat:'graphic', zh:'塑膠污染威脅海洋生物', en:'Plastic Pollution is Killing Marine Life', cover:'cyaworks-06.jpg', detail:'cyaworks-07.jpg',
-   meta:'海報設計／印刷 297×420mm。塑膠袋攝影與數位合成，用塑膠袋拼出海龜的輪廓。',
-   metaEn:'Poster design, print 297×420mm. Plastic bag photography and digital compositing that shapes a sea turtle out of plastic bags.'},
-  {cat:'graphic', zh:'獨特性', en:'Uniqueness', cover:'cyaworks-08.jpg', detail:'cyaworks-09.jpg',
-   meta:'海報設計／印刷 297×420mm。數位影像合成。“The Uniqueness has Magnetism.”',
-   metaEn:'Poster design, print 297×420mm. Digital image compositing. “The Uniqueness has Magnetism.”'},
-  {cat:'graphic', zh:'境由心起', en:'It’s all depends on your heart', cover:'cyaworks-10.jpg', detail:'cyaworks-11.jpg',
-   meta:'海報設計／印刷 297×420mm。拆解文字結構，讓同一組筆畫隨心境重組。',
-   metaEn:'Poster design, print 297×420mm. The strokes of a character are taken apart and rebuilt to follow a state of mind.'},
-  {cat:'graphic', zh:'星際中的時間舞者', en:'Astronaut', cover:'cyaworks-12.jpg', detail:'cyaworks-13.jpg',
-   meta:'海報設計／印刷 297×420mm。數位影像合成。',
-   metaEn:'Poster design, print 297×420mm. Digital image compositing.'}
+  {cat:'graphic', type:'poster', zh:'540無聲求助手勢', en:'THE VIOLENCE AT HOME SIGNAL FOR HELP.', cover:'cyahomebg02.jpg', detail:'',
+   meta:'海報設計／印刷 297×420mm／2022。手部攝影、鎖鏈、童軍繩、透氣膠布、數位影像合成。',
+   metaEn:'Poster design, print 297×420mm, 2022. Hand photography, chains, scout rope, medical tape, digital image compositing.',
+   awards:['golden','tts'],
+   gallery:[
+     {src:'img/540/violence-mockup-chain.jpg', alt:'540無聲求助手勢 海報實體：鎖鏈', wide:1},
+     {src:'img/540/violence-mockup-rope.jpg', alt:'540無聲求助手勢 海報實體：童軍繩', wide:1},
+     {src:'img/540/violence-mockup-tape.jpg', alt:'540無聲求助手勢 海報實體：透氣膠布', wide:1},
+     {src:'img/540/violence-hand-chain.jpg', alt:'手部實拍：鎖鏈纏繞的手'},
+     {src:'img/540/violence-hand-rope.jpg', alt:'手部實拍：童軍繩綑綁的手'},
+     {src:'img/540/violence-hand-tape.jpg', alt:'手部實拍：透氣膠布纏繞的拳頭'}
+   ]},
+  {cat:'graphic', type:'poster', zh:'塑膠污染威脅海洋生物', en:'Plastic Pollution is Killing Marine Life.', cover:'cyaworks-06.jpg', detail:'cyaworks-07.jpg',
+   meta:'海報設計／印刷 297×420mm／2022。塑膠袋攝影、數位影像合成。',
+   metaEn:'Poster design, print 297×420mm, 2022. Plastic bag photography, digital image compositing.'},
+  {cat:'graphic', type:'poster', zh:'境由心起', en:'It’s all depends on your heart.', cover:'cyaworks-10.jpg', detail:'cyaworks-11.jpg',
+   meta:'海報設計／印刷 297×420mm／2023。圖釘、毛線攝影、數位影像合成。',
+   metaEn:'Poster design, print 297×420mm, 2023. Push pins, yarn photography, digital image compositing.',
+   awards:['golden','tts']},
+  {cat:'graphic', type:'poster', zh:'星際中的時間舞者', en:'Astronaut', cover:'cyaworks-12.jpg', detail:'cyaworks-13.jpg',
+   meta:'海報設計／印刷 297×420mm／2023。數位影像合成。',
+   metaEn:'Poster design, print 297×420mm, 2023. Digital image compositing.'},
+  {cat:'graphic', type:'poster', zh:'獨特性', en:'UNIQUENESS', cover:'cyaworks-08.jpg', detail:'cyaworks-09.jpg',
+   meta:'海報設計／印刷 297×420mm／2023。數位影像合成。',
+   metaEn:'Poster design, print 297×420mm, 2023. Digital image compositing.'}
+];
+/* 獎項 logo（檔案放在 img/awards/） */
+const AWARDS = {
+  golden:{src:'img/awards/award-golden.png', alt:'金赫獎 Golden Design Award'},
+  tts:{src:'img/awards/award-tts.png', alt:'TTS 台灣金星設計獎'}
+};
+/* 平面設計的小分類（filter）。新增作品時在 WORKS 裡寫 type:'poster' 等即可 */
+const TYPES = [
+  {key:'visual', en:'Visual Design', zh:'視覺設計'},
+  {key:'poster', en:'Poster', zh:'海報'},
+  {key:'product', en:'Product', zh:'產品'},
+  {key:'photo', en:'Photography', zh:'攝影'},
+  {key:'cis', en:'CIS', zh:'識別系統'}
 ];
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -557,8 +648,14 @@ if (fine) {
     const w = WORKS[i];
     cs.querySelector('.zh').textContent = w.zh; cs.querySelector('.en').textContent = w.en;
     cs.querySelector('.meta').innerHTML = w.meta + '<span class="en-line" style="margin-top:.6em">' + w.metaEn + '</span>';
+    cs.querySelectorAll('.wt').forEach(a => a.hidden = +a.dataset.w !== i);
     const c1 = cs.querySelector('.c1'), c2 = cs.querySelector('.c2');
-    c1.src = w.cover; c1.alt = w.zh + ' 作品照'; c2.src = w.detail; c2.alt = w.zh + ' 設計說明版面';
+    c1.src = w.cover; c1.alt = w.zh + ' 作品照';
+    c2.hidden = !w.detail; if (w.detail) { c2.src = w.detail; c2.alt = w.zh + ' 設計說明版面'; } else c2.removeAttribute('src');
+    const aw = cs.querySelector('.case-awards');
+    aw.hidden = !(w.awards && w.awards.length);
+    aw.innerHTML = (w.awards || []).map(k => `<img src="${AWARDS[k].src}" alt="${AWARDS[k].alt}">`).join('');
+    cs.querySelector('.gal').innerHTML = (w.gallery || []).map(g => `<img src="${g.src}" alt="${g.alt}" loading="lazy"${g.wide ? ' class="wide"' : ''}>`).join('');
     cs.scrollTop = 0;
     gsap.set(cs, {visibility:'visible'});
     gsap.to(cs, {clipPath:'inset(0% 0 0 0)', duration:reduce ? 0 : .9, ease:'expo.inOut'});
@@ -573,7 +670,7 @@ if (fine) {
     opener && opener.focus({preventScroll:true});
   }
   /* ---------- 分類頁（#works/類別） ---------- */
-  const cat = document.getElementById('cat'), grid = cat.querySelector('.grid'), tabs = cat.querySelector('.cat-tabs'), next = cat.querySelector('.cat-next');
+  const cat = document.getElementById('cat'), grid = cat.querySelector('.grid'), tabs = cat.querySelector('.cat-tabs'), next = cat.querySelector('.cat-next'), fl = cat.querySelector('.filters');
   let catOpen = null, gen = null;
   const GEN_CAP = {video:'scanline', interactive:'particle field', vj:'VJ footage · slit-scan'};
   tabs.innerHTML = CATS.map(c => `<a href="#works/${c.key}" data-k="${c.key}">${c.en}　${c.zh}</a>`).join('');
@@ -590,11 +687,18 @@ if (fine) {
         <figcaption class="cap"><i>01</i><span class="zh">${f.zh}</span><span class="en">${f.en}</span><span class="m">${f.meta}</span></figcaption></figure>`;
       gen = makeGen(k, grid.querySelector('.stage'));
     } else {
-    grid.innerHTML = ws.length ? ws.map((w, j) => `<button class="card" type="button" data-i="${w.i}">
+    grid.innerHTML = ws.length ? ws.map((w, j) => `<button class="card" type="button" data-i="${w.i}" data-t="${w.type || ''}">
         <span class="ph"><img src="${w.cover}" alt="${w.zh}" loading="lazy"></span>
         <span class="cap"><i>${pad(j + 1)}</i><span class="zh">${w.zh}</span><span class="en">${w.en}</span><span class="m">${w.meta.split('。')[0]}</span></span></button>`).join('')
       : `<div class="empty"><div class="gen-txt"><strong>Coming soon</strong><span>作品整理中</span></div><i class="gen-cap">p5.js · ${GEN_CAP[k]}</i></div>`;
     if (!ws.length) gen = makeGen(k, grid.querySelector('.empty'));
+    }
+    // 平面設計的小分類按鈕
+    fl.hidden = k !== 'graphic';
+    if (k === 'graphic') {
+      const cnt = t => ws.filter(w => w.type === t).length;
+      fl.innerHTML = `<button type="button" data-t="all" aria-pressed="true">All 全部<sup>${pad(ws.length)}</sup></button>` +
+        TYPES.map(t => `<button type="button" data-t="${t.key}" aria-pressed="false"${cnt(t.key) ? '' : ' disabled title="整理中 Coming soon"'}>${t.en} ${t.zh}<sup>${pad(cnt(t.key))}</sup></button>`).join('');
     }
     next.href = '#works/' + n.key;
     next.querySelector('.en').textContent = n.en; next.querySelector('.zh').textContent = n.zh;
@@ -621,6 +725,14 @@ if (fine) {
   addEventListener('hashchange', route); route();
   grid.addEventListener('click', e => { const c = e.target.closest('.card'); if (c) { opener = c; open(+c.dataset.i); } });
   cs.querySelector('.close').addEventListener('click', close);
+  fl.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.disabled) return;
+    fl.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    const t = b.dataset.t, shown = [];
+    grid.querySelectorAll('.card').forEach(c => { c.hidden = t !== 'all' && c.dataset.t !== t; if (!c.hidden) shown.push(c); });
+    shown.forEach((c, j) => c.querySelector('.cap i').textContent = pad(j + 1));
+    if (!reduce) gsap.from(shown, {y:24, opacity:0, duration:.6, stagger:.05, ease:'expo.out'});
+  });
   addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     if (cs.style.visibility === 'visible') close();
