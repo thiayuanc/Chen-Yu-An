@@ -202,8 +202,9 @@ figure.portrait{position:sticky;top:96px;margin:0}
 .case .gal img.half{grid-column:span 6;aspect-ratio:4/3}
 .case .gal img.q{grid-column:span 3}
 .case .gal img.t{grid-column:span 4;aspect-ratio:4/3}
+.case .gal img.ts{grid-column:span 4;aspect-ratio:auto}
 .case .gal img.wide{grid-column:1/-1;aspect-ratio:auto}
-@media (max-width:760px){.gal{grid-template-columns:1fr}.case .gal img,.case .gal img.half,.case .gal img.wide,.case .gal img.q,.case .gal img.t{grid-column:auto;aspect-ratio:auto}}
+@media (max-width:760px){.gal{grid-template-columns:1fr}.case .gal img,.case .gal img.half,.case .gal img.wide,.case .gal img.q,.case .gal img.t,.case .gal img.ts{grid-column:auto;aspect-ratio:auto}}
 .wt{margin:0 0 56px;padding-top:32px;border-top:1px solid var(--line)}
 .wt-q{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.6vw,34px);line-height:1.3;margin-bottom:28px}
 .wt-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 56px}
@@ -507,13 +508,12 @@ const WORKS = [
    meta:'產品設計／透明 AirPods 耳機殼、壓克力吊飾／2022。字體設計、包裝設計。',
    metaEn:'Product design, clear AirPods cases and acrylic charms, 2022. Lettering, packaging design.',
    gallery:[
-     {src:'img/product/airpods-design-inc.jpg', alt:'INCANDESCENCE 耳機殼字體設計', t:1},
-     {src:'img/product/airpods-design-som.jpg', alt:'SOMNAMBULIST 耳機殼字體設計', t:1},
-     {src:'img/product/airpods-render-inc.jpg', alt:'INCANDESCENCE 透明 AirPods 耳機殼', t:1},
+     {src:'img/product/airpods-design-inc.jpg', alt:'INCANDESCENCE 耳機殼字體設計', half:1},
+     {src:'img/product/airpods-design-som.jpg', alt:'SOMNAMBULIST 耳機殼字體設計', half:1},
      {src:'img/product/charms-hero.jpg', alt:'壓克力吊飾與耳機殼、cynthia© 紙盒', wide:1},
-     {src:'img/product/airpods-photo-pack.jpg', alt:'耳機殼夾鏈袋包裝', t:1},
-     {src:'img/product/airpods-photo-boxes.jpg', alt:'cynthia© 牛皮紙盒出貨包裝', t:1},
-     {src:'img/product/airpods-photo-labels.jpg', alt:'cynthia© 品牌貼紙', t:1}
+     {src:'img/product/airpods-photo-pack.jpg', alt:'耳機殼夾鏈袋包裝', ts:1},
+     {src:'img/product/airpods-photo-boxes.jpg', alt:'cynthia© 牛皮紙盒出貨包裝', ts:1},
+     {src:'img/product/airpods-photo-labels.jpg', alt:'cynthia© 品牌貼紙', ts:1}
    ]}
 ];
 /* 獎項 logo（檔案放在 img/awards/） */
@@ -728,7 +728,7 @@ if (fine) {
     const aw = cs.querySelector('.case-awards');
     aw.hidden = !(w.awards && w.awards.length);
     aw.innerHTML = (w.awards || []).map(k => `<img src="${AWARDS[k].src}" alt="${AWARDS[k].alt}">`).join('');
-    cs.querySelector('.gal').innerHTML = (w.gallery || []).map(g => `<img src="${g.src}" alt="${g.alt}" loading="lazy"${g.wide ? ' class="wide"' : g.half ? ' class="half"' : g.q ? ' class="q"' : g.t ? ' class="t"' : ''}>`).join('');
+    cs.querySelector('.gal').innerHTML = (w.gallery || []).map(g => `<img src="${g.src}" alt="${g.alt}" loading="lazy"${g.wide ? ' class="wide"' : g.half ? ' class="half"' : g.q ? ' class="q"' : g.t ? ' class="t"' : g.ts ? ' class="ts"' : ''}>`).join('');
     cs.scrollTop = 0;
     gsap.set(cs, {visibility:'visible'});
     gsap.to(cs, {clipPath:'inset(0% 0 0 0)', duration:reduce ? 0 : .9, ease:'expo.inOut'});
