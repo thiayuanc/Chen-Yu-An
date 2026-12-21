@@ -219,6 +219,9 @@ figure.portrait{position:sticky;top:96px;margin:0}
 .filters button:hover:not(:disabled){color:var(--bone);border-color:var(--bone)}
 .filters button[aria-pressed="true"]{color:var(--bone);background:var(--signal);border-color:var(--signal)}
 .filters button:disabled{opacity:.35;cursor:default}
+.filters .sort{display:flex;gap:8px;align-items:center;margin-left:auto}
+.filters .sort span{font-family:var(--ui);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--steel);margin-right:4px}
+@media (max-width:760px){.filters .sort{margin-left:0;width:100%;margin-top:8px}}
 .card[hidden]{display:none}
 
 .close{flex:none;background:none;border:1px solid var(--line);color:var(--bone);font-family:var(--ui);font-size:13px;padding:10px 18px;border-radius:999px;cursor:pointer}
@@ -760,7 +763,7 @@ if (fine) {
         <figcaption class="cap"><i>01</i><span class="zh">${f.zh}</span><span class="en">${f.en}</span><span class="m">${f.meta}</span></figcaption></figure>`;
       gen = makeGen(k, grid.querySelector('.stage'));
     } else {
-    grid.innerHTML = ws.length ? ws.map((w, j) => `<button class="card" type="button" data-i="${w.i}" data-t="${w.type || ''}">
+    grid.innerHTML = ws.length ? ws.map((w, j) => `<button class="card" type="button" data-i="${w.i}" data-t="${w.type || ''}" data-y="${(w.meta.match(/20\d\d/) || ['0'])[0]}">
         <span class="ph"><img src="${w.cover}" alt="${w.zh}" loading="lazy"></span>
         <span class="cap"><i>${pad(j + 1)}</i><span class="zh">${w.zh}</span><span class="en">${w.en}</span><span class="m">${w.meta.split('。')[0]}</span></span></button>`).join('')
       : `<div class="empty"><div class="gen-txt"><strong>Coming soon</strong><span>作品整理中</span></div><i class="gen-cap">p5.js · ${GEN_CAP[k]}</i></div>`;
@@ -771,7 +774,9 @@ if (fine) {
     if (k === 'graphic') {
       const cnt = t => ws.filter(w => w.type === t).length;
       fl.innerHTML = `<button type="button" data-t="all" aria-pressed="true">All 全部<sup>${pad(ws.length)}</sup></button>` +
-        TYPES.map(t => `<button type="button" data-t="${t.key}" aria-pressed="false"${cnt(t.key) ? '' : ' disabled title="整理中 Coming soon"'}>${t.en} ${t.zh}<sup>${pad(cnt(t.key))}</sup></button>`).join('');
+        TYPES.map(t => `<button type="button" data-t="${t.key}" aria-pressed="false"${cnt(t.key) ? '' : ' disabled title="整理中 Coming soon"'}>${t.en} ${t.zh}<sup>${pad(cnt(t.key))}</sup></button>`).join('') +
+        `<span class="sort" role="group" aria-label="Sort 排序"><span>Sort 排序</span><button type="button" data-s="new" aria-pressed="true">Newest 新到舊</button><button type="button" data-s="old" aria-pressed="false">Oldest 舊到新</button></span>`;
+      sortCards('new');
     }
     next.href = '#works/' + n.key;
     next.querySelector('.en').textContent = n.en; next.querySelector('.zh').textContent = n.zh;
@@ -798,9 +803,21 @@ if (fine) {
   addEventListener('hashchange', route); route();
   grid.addEventListener('click', e => { const c = e.target.closest('.card'); if (c) { opener = c; open(+c.dataset.i); } });
   cs.querySelector('.close').addEventListener('click', close);
+  function renumber(){ [...grid.querySelectorAll('.card')].filter(c => !c.hidden).forEach((c, j) => c.querySelector('.cap i').textContent = pad(j + 1)); }
+  function sortCards(dir){
+    const cards = [...grid.querySelectorAll('.card')];
+    cards.sort((a, b) => (dir === 'old' ? a.dataset.y - b.dataset.y : b.dataset.y - a.dataset.y) || (a.dataset.i - b.dataset.i));
+    cards.forEach(c => grid.appendChild(c)); renumber();
+  }
   fl.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b || b.disabled) return;
-    fl.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    if (b.dataset.s) {
+      fl.querySelectorAll('[data-s]').forEach(x => x.setAttribute('aria-pressed', x === b));
+      sortCards(b.dataset.s);
+      if (!reduce) gsap.from([...grid.querySelectorAll('.card')].filter(c => !c.hidden), {y:24, opacity:0, duration:.6, stagger:.05, ease:'expo.out'});
+      return;
+    }
+    fl.querySelectorAll('[data-t]').forEach(x => x.setAttribute('aria-pressed', x === b));
     const t = b.dataset.t, shown = [];
     grid.querySelectorAll('.card').forEach(c => { c.hidden = t !== 'all' && c.dataset.t !== t; if (!c.hidden) shown.push(c); });
     shown.forEach((c, j) => c.querySelector('.cap i').textContent = pad(j + 1));
