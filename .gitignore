@@ -1,2 +1,13 @@
 .DS_Store
 cya web/
+
+# 原始大檔：放在各作品資料夾的「原始檔」裡，不上傳 GitHub
+img/*/原始檔/
+# 關渡光藝術節印刷完稿原檔（很大，不上傳）
+img/kuandu/2026*
+
+# 實拍原始照片（大檔，不上傳）
+img/kuandu/7B4A*
+img/kuandu/IMG_*
+img/kuandu/*.HEIC
+img/kuandu/*.heic
