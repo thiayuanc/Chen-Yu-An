@@ -198,6 +198,8 @@ figure.portrait{position:sticky;top:96px;margin:0}
 .case-awards[hidden]{display:none}
 .case .case-awards img{width:auto;height:44px;margin:0}
 .gal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.case .gal .gal-label{grid-column:1/-1;margin:56px 0 4px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--ui);font-size:12px;letter-spacing:.12em;color:var(--signal)}
+.case .gal .gal-label span{text-transform:uppercase;margin-right:12px}
 .case .gal img{width:100%;margin:0;aspect-ratio:3/4;object-fit:cover;grid-column:span 4}
 .case .gal img.half{grid-column:span 6;aspect-ratio:4/3}
 .case .gal img.q{grid-column:span 3}
@@ -501,6 +503,7 @@ const WORKS = [
      {src:'img/kuandu/kuandu-mock-card.jpg', alt:'關渡光藝術節 酷卡正反面 mockup', wide:1},
      {src:'img/kuandu/kuandu-mock-web.jpg', alt:'2026 關渡光藝術節 活動網站 筆電與手機 mockup', wide:1},
      {src:'img/kuandu/kuandu-mock-social.jpg', alt:'關渡光藝術節 Facebook 粉絲專頁與 Instagram 帳號 手機 mockup', wide:1},
+     {label:'現場實拍', en:'On-site'},
      {src:'img/kuandu/kuandu-photo-backdrop.jpg', alt:'關渡光藝術節 戶外大型背板實拍', wide:1},
      {src:'img/kuandu/kuandu-photo-aframe.jpg', alt:'關渡光藝術節 A 型落地告示牌實拍', q:1},
      {src:'img/kuandu/kuandu-photo-poster.jpg', alt:'關渡光藝術節 海報張貼實拍', q:1},
@@ -731,7 +734,7 @@ if (fine) {
     const aw = cs.querySelector('.case-awards');
     aw.hidden = !(w.awards && w.awards.length);
     aw.innerHTML = (w.awards || []).map(k => `<img src="${AWARDS[k].src}" alt="${AWARDS[k].alt}">`).join('');
-    cs.querySelector('.gal').innerHTML = (w.gallery || []).map(g => `<img src="${g.src}" alt="${g.alt}" loading="lazy"${g.wide ? ' class="wide"' : g.half ? ' class="half"' : g.q ? ' class="q"' : g.t ? ' class="t"' : g.ts ? ' class="ts"' : ''}>`).join('');
+    cs.querySelector('.gal').innerHTML = (w.gallery || []).map(g => g.label ? `<p class="gal-label"><span>${g.en}</span>${g.label}</p>` : `<img src="${g.src}" alt="${g.alt}" loading="lazy"${g.wide ? ' class="wide"' : g.half ? ' class="half"' : g.q ? ' class="q"' : g.t ? ' class="t"' : g.ts ? ' class="ts"' : ''}>`).join('');
     cs.scrollTop = 0;
     gsap.set(cs, {visibility:'visible'});
     gsap.to(cs, {clipPath:'inset(0% 0 0 0)', duration:reduce ? 0 : .9, ease:'expo.inOut'});
