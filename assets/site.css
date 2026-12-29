@@ -198,6 +198,7 @@ figure.portrait{position:sticky;top:96px;margin:0}
 .case .case-awards img{width:auto;height:44px;margin:0}
 .gal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
 .case .gal .gal-label{grid-column:1/-1;margin:56px 0 4px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--ui);font-size:12px;letter-spacing:.12em;color:var(--signal)}
+.case .gal .gal-label .ex{display:inline-block;margin-left:14px;padding:2px 9px;border:1px solid currentColor;border-radius:99px;font-weight:400;letter-spacing:.06em;white-space:nowrap}
 .case .gal .gal-label span{text-transform:uppercase;margin-right:12px}
 .case .gal img{width:100%;margin:0;aspect-ratio:3/4;object-fit:cover;grid-column:span 4}
 .case .gal img.half{grid-column:span 6;aspect-ratio:4/3}
