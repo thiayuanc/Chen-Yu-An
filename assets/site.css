@@ -280,3 +280,6 @@ header nav a[aria-current]::after{transform:scaleX(1)}
 .home-nav .row:hover .zh{transform:none}
 body.vj .home-nav{background:rgba(28,8,9,.45)}
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+/* 作品標題「」內的字固定在下排，並修掉左引號前的空白 */
+.case h3 .nb{display:block;margin-left:-.5em}
+@media (max-width:480px){.case h3 .zh{font-size:6.2vw}}

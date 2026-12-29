@@ -158,6 +158,8 @@ if (fine) {
   if (typeof WORKS === 'undefined') return;
   const list = document.querySelector('.works .list');
   const inCat = k => WORKS.map((w, i) => ({...w, i})).filter(w => w.cat === k);
+  // 標題裡「」內的字不拆行，換行時整組一起到下一排
+  const keep = t => t.replace(/「[^」]*」/g, m => `<span class="nb">${m}</span>`);
   const pad = n => String(n).padStart(2, '0');
   // 服務區：沒有作品的分類先顯示「整理中」
   document.querySelectorAll('.sv-links [data-to]').forEach(a => {
@@ -203,7 +205,7 @@ if (fine) {
   let opener = null;
   function open(i){
     const w = WORKS[i];
-    cs.querySelector('.zh').textContent = w.zh; cs.querySelector('.en').textContent = w.en;
+    cs.querySelector('.zh').innerHTML = keep(w.zh); cs.querySelector('.en').textContent = w.en;
     cs.querySelector('.meta').innerHTML = w.meta + '<span class="en-line" style="margin-top:.6em">' + w.metaEn + '</span>';
     cs.querySelectorAll('.wt').forEach(a => a.hidden = +a.dataset.w !== i);
     const c1 = cs.querySelector('.c1'), c2 = cs.querySelector('.c2');
@@ -246,7 +248,7 @@ if (fine) {
     } else {
     grid.innerHTML = ws.length ? ws.map((w, j) => `<button class="card" type="button" data-i="${w.i}" data-t="${w.type || ''}" data-y="${(w.meta.match(/20\d\d/) || ['0'])[0]}">
         <span class="ph"><img src="${w.cover}" alt="${w.zh}" loading="lazy"></span>
-        <span class="cap"><i>${pad(j + 1)}</i><span class="zh">${w.zh}</span><span class="en">${w.en}</span><span class="m">${w.meta.split('。')[0]}</span></span></button>`).join('')
+        <span class="cap"><i>${pad(j + 1)}</i><span class="zh">${keep(w.zh)}</span><span class="en">${w.en}</span><span class="m">${w.meta.split('。')[0]}</span></span></button>`).join('')
       : `<div class="empty"><div class="gen-txt"><strong>Coming soon</strong><span>作品整理中</span></div><i class="gen-cap">p5.js · ${GEN_CAP[k]}</i></div>`;
     if (!ws.length) gen = makeGen(k, grid.querySelector('.empty'));
     }
