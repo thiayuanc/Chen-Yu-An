@@ -1,0 +1,115 @@
+/* =========================================================
+   作品資料（圖片沿用原站檔名，放在同一個資料夾即可）
+   ========================================================= */
+const CATS = [
+  {key:'graphic', en:'Graphic Design', zh:'平面設計',
+   desc:'海報與視覺傳達。以攝影、實物拼貼與數位合成，把社會議題轉成一眼就能讀懂的圖像。',
+   descEn:'Posters and visual communication, turning social issues into images that read at a glance.'},
+  {key:'video', en:'Video Installation', zh:'錄像裝置',
+   desc:'影像與空間的關係。讓錄像離開螢幕，成為觀者走進去的場域。',
+   descEn:'Moving image in space, taken off the screen and into a field the viewer walks into.'},
+  {key:'interactive', en:'Interactive Installation', zh:'互動裝置',
+   desc:'由觀者的動作完成的作品。感測、程式與實體材料之間的對話。',
+   descEn:'Works completed by the viewer’s movement, between sensors, code and physical material.'},
+  {key:'vj', en:'VJ Design', zh:'VJ 設計',
+   desc:'現場即時影像。為音樂與空間設計的視覺系統，在演出中生成與變化。',
+   descEn:'Live visuals, systems designed for music and space that change in real time.',
+   feature:{video:'vj-01.mp4', poster:'vj-poster.jpg', zh:'現場影像', en:'Live Visuals', meta:'VJ 設計／即時影像'}}
+];
+
+const WORKS = [
+  {cat:'graphic', type:'poster', zh:'540無聲求助手勢', en:'THE VIOLENCE AT HOME SIGNAL FOR HELP.', cover:'cyahomebg02.jpg', detail:'',
+   meta:'海報設計／印刷 297×420mm／2022。手部攝影、鎖鏈、童軍繩、透氣膠布、數位影像合成。',
+   metaEn:'Poster design, print 297×420mm, 2022. Hand photography, chains, scout rope, medical tape, digital image compositing.',
+   awards:['golden','tts'],
+   hero:'img/540/violence-trifold.jpg',
+   gallery:[
+     {src:'cyahomebg02.jpg', alt:'540無聲求助手勢 海報主視覺', wide:1},
+     {src:'img/540/violence-mockup-chain.jpg', alt:'540無聲求助手勢 海報實體：鎖鏈', wide:1},
+     {src:'img/540/violence-mockup-rope.jpg', alt:'540無聲求助手勢 海報實體：童軍繩', wide:1},
+     {src:'img/540/violence-mockup-tape.jpg', alt:'540無聲求助手勢 海報實體：透氣膠布', wide:1},
+     {src:'img/540/violence-hand-chain.jpg', alt:'手部實拍：鎖鏈纏繞的手'},
+     {src:'img/540/violence-hand-rope.jpg', alt:'手部實拍：童軍繩綑綁的手'},
+     {src:'img/540/violence-hand-tape.jpg', alt:'手部實拍：透氣膠布纏繞的拳頭'}
+   ]},
+  {cat:'graphic', type:'poster', zh:'塑膠污染威脅海洋生物', en:'Plastic Pollution is Killing Marine Life.', cover:'cyaworks-06.jpg', hero:'img/plastic/plastic-hero.jpg', detail:'',
+   meta:'海報設計／印刷 297×420mm／2022。塑膠袋攝影、數位影像合成。',
+   metaEn:'Poster design, print 297×420mm, 2022. Plastic bag photography, digital image compositing.',
+   gallery:[
+     {src:'img/plastic/plastic-detail-head.jpg', alt:'局部：黑色塑膠袋拼成的鯨魚頭部'},
+     {src:'img/plastic/plastic-detail-body.jpg', alt:'局部：半透明與黑色塑膠袋交疊的身體'},
+     {src:'img/plastic/plastic-detail-tail.jpg', alt:'局部：半透明塑膠袋拼成的尾鰭'},
+     {src:'img/plastic/plastic-detail-title.jpg', alt:'局部：標題 Plastic Pollution is Killing Marine Life. 與 Ocean Conservancy 資訊欄', wide:1}
+   ]},
+  {cat:'graphic', type:'poster', zh:'境由心起', en:'It’s all depends on your heart.', cover:'cyaworks-10.jpg', detail:'',
+   meta:'海報設計／印刷 297×420mm／2023。攝影、數位影像合成。',
+   metaEn:'Poster design, print 297×420mm, 2023. Photography, digital image compositing.',
+   awards:['golden','tts'],
+   hero:'img/heart/heart-mockup.jpg',
+   gallery:[
+     {src:'img/heart/heart-poster-1.jpg', alt:'境由心起 海報一（愛／受）局部', wide:1},
+     {src:'img/heart/heart-poster-2.jpg', alt:'境由心起 海報二（憂／優）局部', wide:1},
+     {src:'img/heart/heart-poster-3.jpg', alt:'境由心起 海報三（忍／刃）局部', wide:1},
+     {src:'img/heart/heart-process-1.jpg', alt:'製作素材：紅色毛線與圖釘'},
+     {src:'img/heart/heart-process-2.jpg', alt:'製作過程：毛線與圖釘固定'},
+     {src:'img/heart/heart-process-3.jpg', alt:'製作過程：毛線拉線'}
+   ]},
+  {cat:'graphic', type:'poster', zh:'時間中的星際舞者', en:'ASTRONAUT', cover:'img/astro/astro-cover.jpg', hero:'img/astro/astro-hero.jpg', detail:'',
+   meta:'海報設計／印刷 297×420mm／2023。數位影像合成。',
+   metaEn:'Poster design, print 297×420mm, 2023. Digital image compositing.',
+   gallery:[
+     {src:'img/astro/astro-detail-1.jpg', alt:'局部：太空人頭盔與 NASA 徽章'},
+     {src:'img/astro/astro-detail-2.jpg', alt:'局部：宇航服與月球'},
+     {src:'img/astro/astro-detail-3.jpg', alt:'局部：太空人手部'},
+     {src:'img/astro/astro-detail-text.jpg', alt:'局部：宇宙速度文字排版', half:1},
+     {src:'img/astro/astro-detail-logo.jpg', alt:'局部：ASTRONAUT 標題字體', half:1},
+     {src:'img/astro/astro-poster.jpg', alt:'時間中的星際舞者 ASTRONAUT 海報完稿', wide:1}
+   ]},
+  {cat:'graphic', type:'poster', zh:'獨特性', en:'UNIQUENESS', cover:'cyaworks-08.jpg', detail:'cyaworks-09.jpg',
+   meta:'海報設計／印刷 297×420mm／2023。數位影像合成。',
+   metaEn:'Poster design, print 297×420mm, 2023. Digital image compositing.'},
+  {cat:'graphic', type:'visual', zh:'關渡光藝術節主視覺「幻響 2026」', en:'2026 KuanDu Light Art Festival — ILLUSONIC', cover:'img/kuandu/kuandu-cover.jpg', hero:'img/kuandu/kuandu-kv.jpg', detail:'',
+   meta:'主視覺設計／2026 關渡光藝術節。延伸應用：大型背板、A 型落地告示牌、海報、路燈旗、A3 摺頁、酷卡、活動網站、Facebook 與 Instagram 社群視覺。',
+   metaEn:'Key visual, 2026 KuanDu Light Art Festival. Applications: large backdrop, A-frame sign, poster, street-lamp banners, A3 leaflet, postcards, event website, Facebook and Instagram visuals.',
+   gallery:[
+     {src:'img/kuandu/kuandu-detail-title.jpg', alt:'局部：幻響 2026 標題字'},
+     {src:'img/kuandu/kuandu-detail-illusonic.jpg', alt:'局部：ILLUSONIC 字體與聲波線條'},
+     {src:'img/kuandu/kuandu-detail-swirl.jpg', alt:'局部：聲波漩渦線條'},
+     {src:'img/kuandu/kuandu-mock-banner.jpg', alt:'關渡光藝術節 路燈旗 mockup', wide:1},
+     {src:'img/kuandu/kuandu-mock-folder.jpg', alt:'關渡光藝術節 A3 摺頁 mockup', wide:1},
+     {src:'img/kuandu/kuandu-mock-card.jpg', alt:'關渡光藝術節 酷卡正反面 mockup', wide:1},
+     {src:'img/kuandu/kuandu-mock-web.jpg', alt:'2026 關渡光藝術節 活動網站 筆電與手機 mockup', wide:1},
+     {src:'img/kuandu/kuandu-mock-social.jpg', alt:'關渡光藝術節 Facebook 粉絲專頁與 Instagram 帳號 手機 mockup', wide:1},
+     {label:'現場實拍', en:'On-site'},
+     {src:'img/kuandu/kuandu-photo-backdrop.jpg', alt:'關渡光藝術節 戶外大型背板實拍', wide:1},
+     {src:'img/kuandu/kuandu-photo-aframe.jpg', alt:'關渡光藝術節 A 型落地告示牌實拍', q:1},
+     {src:'img/kuandu/kuandu-photo-poster.jpg', alt:'關渡光藝術節 海報張貼實拍', q:1},
+     {src:'img/kuandu/kuandu-photo-aframe-night.jpg', alt:'關渡光藝術節 夜間告示牌實拍', q:1},
+     {src:'img/kuandu/kuandu-photo-lightbox.jpg', alt:'關渡光藝術節 夜間展示實拍', q:1}
+   ]},
+  {cat:'graphic', type:'product', zh:'cynthia© 耳機殼與吊飾', en:'INCANDESCENCE / SOMNAMBULIST', cover:'img/product/airpods-cover.jpg', hero:'img/product/charms-set.jpg', detail:'',
+   meta:'產品設計／透明 AirPods 耳機殼、壓克力吊飾／2022。字體設計、包裝設計。',
+   metaEn:'Product design, clear AirPods cases and acrylic charms, 2022. Lettering, packaging design.',
+   gallery:[
+     {src:'img/product/airpods-design-inc.jpg', alt:'INCANDESCENCE 耳機殼字體設計', half:1},
+     {src:'img/product/airpods-design-som.jpg', alt:'SOMNAMBULIST 耳機殼字體設計', half:1},
+     {src:'img/product/charms-hero.jpg', alt:'壓克力吊飾與耳機殼、cynthia© 紙盒', wide:1},
+     {src:'img/product/airpods-photo-pack.jpg', alt:'耳機殼夾鏈袋包裝', ts:1},
+     {src:'img/product/airpods-photo-boxes.jpg', alt:'cynthia© 牛皮紙盒出貨包裝', ts:1},
+     {src:'img/product/airpods-photo-labels.jpg', alt:'cynthia© 品牌貼紙', ts:1}
+   ]}
+];
+/* 獎項 logo（檔案放在 img/awards/） */
+const AWARDS = {
+  golden:{src:'img/awards/award-golden.png', alt:'金赫獎 Golden Design Award'},
+  tts:{src:'img/awards/award-tts.png', alt:'TTS 台灣金星設計獎'}
+};
+/* 平面設計的小分類（filter）。新增作品時在 WORKS 裡寫 type:'poster' 等即可 */
+const TYPES = [
+  {key:'visual', en:'Visual Design', zh:'視覺設計'},
+  {key:'poster', en:'Poster', zh:'海報'},
+  {key:'product', en:'Product', zh:'產品'},
+  {key:'photo', en:'Photography', zh:'攝影'},
+  {key:'cis', en:'CIS', zh:'識別系統'}
+];
+

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作品 Works｜陳昱安 CHEN YUAN (Cynthia)</title>
+<meta name="description" content="陳昱安（CHEN YUAN, Cynthia）作品：2026 關渡光藝術節《幻響》主視覺、540無聲求助手勢、塑膠污染威脅海洋生物、境由心起、時間中的星際舞者、獨特性與 VJ 影像。">
+<link rel="canonical" href="https://thiayuanc.github.io/Chen-Yu-An/works.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="作品 Works｜陳昱安 CHEN YUAN (Cynthia)">
+<meta property="og:description" content="陳昱安（CHEN YUAN, Cynthia）作品：2026 關渡光藝術節《幻響》主視覺、540無聲求助手勢、塑膠污染威脅海洋生物、境由心起、時間中的星際舞者、獨特性與 VJ 影像。">
+<meta property="og:url" content="https://thiayuanc.github.io/Chen-Yu-An/works.html">
+<meta property="og:image" content="https://thiayuanc.github.io/Chen-Yu-An/img/kuandu/kuandu-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="cicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>
+/* 圖片後備：本機預覽時若同資料夾沒有原站圖片，改從原站讀取 */
+(() => {
+  const BASE = 'https://dahsiung.com/b11362038/b11362038/cyahtml/';
+  addEventListener('error', e => {
+    const t = e.target;
+    if (t.tagName === 'IMG' && !t.dataset.fb) {
+      const f = (t.getAttribute('src') || '').split('/').pop();
+      if (f) { t.dataset.fb = 1; t.src = BASE + f; }
+    }
+  }, true);
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Noto+Serif+TC:wght@400;600&family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="page-works">
+
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="cross" aria-hidden="true"><i class="h"></i><i class="v"></i><i class="dot"></i></div>
+
+<header>
+  <a class="logo" href="index.html" aria-label="Yuan C. home"><img src="img/logo.png" alt="Yuan C."></a>
+  <nav aria-label="Main">
+    <a href="about.html">About</a>
+    <a href="works.html" aria-current="page">Works</a>
+    <a href="services.html">Services</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="works" id="works" aria-labelledby="works-h">
+    <div class="works-head">
+      <h1 id="works-h">Works<span>作品</span></h1>
+      <p>選擇分類，進入作品頁<span class="en-line">Choose a discipline to enter</span></p>
+    </div>
+    <div class="list" role="list"></div>
+    <div class="preview" aria-hidden="true"><img alt=""></div>
+  </section>
+</main>
+<footer><span>© 2025 CHEN, YU-AN – All rights reserved.</span><a href="#top">Back to top</a></footer>
+
+<div class="cat" id="cat" tabindex="-1" role="region" aria-labelledby="cat-title">
+  <div class="cat-in">
+    <a class="cat-back" href="#all">← All works 全部分類</a>
+    <div class="cat-head">
+      <div><div class="no"></div><h2 id="cat-title"><span class="en"></span><span class="zh"></span></h2></div>
+      <p class="desc"></p>
+    </div>
+    <nav class="cat-tabs" aria-label="Work categories 作品分類"></nav>
+    <div class="filters" role="group" aria-label="Filter 篩選" hidden></div>
+    <div class="grid"></div>
+    <a class="cat-next" href="#"><small>Next 下一個分類</small><span><span class="en"></span><span class="zh"></span></span></a>
+  </div>
+</div>
+
+<div class="case" role="dialog" aria-modal="true" aria-labelledby="case-title">
+  <div class="case-in">
+    <div class="case-top">
+      <h3 id="case-title"><span class="zh"></span><span class="en"></span></h3>
+      <button class="close" type="button">Close 關閉</button>
+    </div>
+    <div class="case-info">
+      <p class="meta"></p>
+      <div class="case-awards" aria-label="Awards 獲獎" hidden></div>
+    </div>
+    <!-- 作品說明文字（直接寫在 HTML 裡，搜尋引擎抓得到；新增作品時照樣複製一段 article，data-w 對應 WORKS 的順序） -->
+    <article class="wt" data-w="0" hidden>
+      <p class="wt-q">“The violence at home signal.”</p>
+      <div class="wt-cols">
+        <section lang="zh-Hant"><h4>概念介紹</h4><p>為家庭暴力的呼救信號，時至今日這種危險仍隱藏在你我周遭。</p><p>在疫情之下，許多被綁架在家中的女童、婦女人數持續上升，在特殊情況下被害者可用手勢無聲傳遞求助信號，而透過海報宣導可以讓更多人了解被害者的處境，使他們得以平安獲救。</p><p>此手勢為2020年，由加拿大婦女基金會所發起的「540無聲求助手勢」，三張海報中主體為使用家庭中女性成員（妹妹、媽媽和外婆）的手去做實拍，分別以鎖鏈、童軍繩和透氣膠布作為綑綁、囚禁之代替意象。</p></section>
+        <section lang="en"><h4>Design Concept</h4><p>“The Signal for Help”</p><p>Domestic violence remains a hidden danger that persists around us to this day. During the pandemic, the number of women and young girls trapped in abusive homes continued to rise. In these critical situations, victims can use a silent hand gesture to signal for help. By promoting this through posters, we can raise awareness of their plight and help them be rescued safely.</p><p>This hand gesture is the “Signal for Help” (also known as the 540 gesture), originally launched by the Canadian Women’s Foundation in 2020. The main visuals of this three-poster series feature real photographs of hands belonging to female family members of different generations: a younger sister, a mother, and a grandmother. Chains, scout ropes, and medical tape are used respectively as visual metaphors for binding and imprisonment.</p></section>
+      </div>
+    </article>
+    <article class="wt" data-w="1" hidden>
+      <p class="wt-q">#SeaTheChange</p>
+      <div class="wt-cols">
+        <section lang="zh-Hant"><h4>概念介紹</h4><p>現代社會的海洋除了被污水侵染外，也難逃被「塑化」，許多塑膠也侵入海中，導致許多海洋生物生活海域遭到迫害，包含被塑膠纏繞、將塑膠誤食吞入體內……等。例如：鯨魚因誤食塑膠袋，導致胃袋被塑膠塞滿而長期無法進食。</p><p>本海報為非營利環境倡導組織 Ocean Conservancy 官方網站上的活動，近期因海洋污染加劇，為了保護鯨魚在地球上的生活環境而發起的活動 #SeaTheChange，希望世界各地的人都能響應淨灘和捐款活動。</p></section>
+        <section lang="en"><h4>Design Concept</h4><p>In today’s world, the ocean faces not only sewage pollution but also increasing plastic contamination. Plastics have invaded marine environments, severely impacting ocean life — from entanglement to accidental ingestion. For example, some whales mistakenly swallow plastic bags, which fill their stomachs and prevent them from eating over time.</p><p>This poster was created in support of #SeaTheChange, a global campaign initiated by the non-profit environmental organization Ocean Conservancy. As ocean pollution worsens, the campaign calls for international action — including beach cleanups and donations — to protect whales and preserve their natural habitats on Earth.</p></section>
+      </div>
+    </article>
+    <article class="wt" data-w="2" hidden>
+      <p class="wt-q">“The State of Mind Shapes Reality.”</p>
+      <div class="wt-cols">
+        <section lang="zh-Hant"><h4>概念介紹</h4><p>境由心起，事情之結果取決於心態。畫面中賦予三個新部首的字擁有新的意義：分別為愛、優和忍，這三個正向的詞語失去了部首「心」即成為受、憂和刃，也反映人在經歷崩潰之時，就改變了心境和情境。</p><p>海報中部首心使用紅色毛線、圖釘和幾何物件做處理，分別使用三種不同的幾何物件：三角形、方形和圓形，傳達人心的多樣性。三個字黑色部分皆用粗線條和大塊幾何製作，和心字產生對比，且分別製造裂痕去傳達人心崩塌時的意象。</p></section>
+        <section lang="en"><h4>Design Concept</h4><p>The outcome of any situation often depends on our mindset. In this poster, three characters are given newly created radicals that shift their meanings: “愛” (love) becomes “受” (to endure), “優” (calm sorrow) becomes “憂” (anxious sorrow), “忍” (to tolerate) becomes “刃” (blade). Each transformation reflects how a person’s inner collapse can lead to a change in both their mental state and the world around them.</p><p>The red “heart” radical (心) is crafted using yarn, push pins, and geometric shapes — triangle, square, and circle — symbolizing the complexity and diversity of human emotions. The black portions of the three characters are built with thick lines and bold geometric structures, intentionally contrasted with the delicate heart radical. Cracks are added to visually convey the moment when the heart begins to break — when one’s mindset falls apart.</p></section>
+      </div>
+    </article>
+    <article class="wt" data-w="3" hidden>
+      <p class="wt-q">Earth — Moon 384,400 KM</p>
+      <div class="wt-cols">
+        <section lang="zh-Hant"><h4>概念介紹</h4><p>近幾年太空旅行的盛行，讓更多人擁有體驗太空生活的機會，也讓太空人這個神秘的角色使更多人認識；海報中央的畫面呈現了一名太空人穿著璀璨的宇航服，宇航服上嵌入了複雜的符號和圖徽，象徵著他們通過訓練獲得的知識與能力；這些智慧成為了他們在宇宙航行的指南，讓他們能夠熟悉地球與太空中時間的關係，跨入更深緯度的探索。</p><p>太空人在星際間舞動，也象徵他不僅只是在宇宙中探索，更是在時間上跳舞的人，他們的存在連結著地球與另一端遙遠的星際。</p></section>
+        <section lang="en"><h4>Design Concept</h4><p>The growing popularity of space travel in recent years has made space life accessible to more people, casting a broader light on the once-mysterious role of the astronaut.</p><p>At the center of the poster, an astronaut is depicted in a brilliant suit embedded with intricate symbols and emblems, symbolizing the knowledge and abilities they have gained through rigorous training. This collective wisdom serves as their guide on cosmic journeys, enabling them to navigate the relationship between time on Earth and in space as they venture into deeper dimensions of exploration.</p><p>The astronaut is shown dancing among the stars, a visual metaphor suggesting they are not just explorers of the cosmos, but dancers through time. Their presence bridges the gap between Earth and the distant reaches of interstellar space.</p></section>
+      </div>
+    </article>
+    <article class="wt" data-w="4" hidden>
+      <p class="wt-q">“The Uniqueness has Magnetism.”</p>
+      <div class="wt-cols">
+        <section lang="zh-Hant"><h4>概念介紹</h4><p>獨特性具有吸引力。戴著頭盔，卻身穿西裝搭配珍珠項鍊；視線轉向一旁，周遭的人卻全望向自己，獨特的搭配吸引了眾人目光！</p><p>過度關注他人的目光就像給自己戴上一副面具。每個人脾性都是獨一無二的，刻意地去迎合標準，長期以往一定是一種不快樂的狀態，希望每個人有朝一日都能從容堅定地享受自己的特別。</p></section>
+        <section lang="en"><h4>Design Concept</h4><p>Wearing a helmet, dressed in a suit and adorned with a pearl necklace — this bold, unexpected combination draws every gaze, even as the figure looks away. Their uniqueness naturally captures attention.</p><p>This piece speaks to how society’s constant gaze can feel like an invisible mask forced onto us. Everyone has their own unique temperament, but when we constantly try to meet external expectations, it slowly leads to unhappiness.</p><p>This work is a reminder — and a hope — that one day, everyone can embrace their individuality with calm confidence and take pride in being unapologetically themselves.</p></section>
+      </div>
+    </article>
+    <article class="wt" data-w="5" hidden>
+      <p class="wt-q">幻響 2026</p>
+      <div class="wt-cols">
+        <section lang="zh-Hant"><h4>概念介紹</h4><p>《2026幻響》延續2025年關渡光藝術節的主題《幻響》，今年使用聲音與光的裝置與音像藝術演出，重新演繹光與聲響對於新媒體藝術的探索。</p><p>透過一種幻覺的召喚，詮釋能量在不同感性作用對象之間所形成的抽象敘事，並從聲音、光線、空間與身體感知的交互關係中，展開對知覺邊界的重新想像。透過這種想像，讓現實與幻覺、具象與抽象之間產生持續流動的關係，並在每一次觀看與聆聽之中，形成屬於當下的感知景觀。</p></section>
+        <section lang="en"><h4>Design Concept</h4><p>“2026 Illusonic” continues the theme of “Illusonic” from the 2025 Kuandu Light Art Festival. This year, the festival brings together sound and light installations alongside audiovisual performances, further exploring the possibilities of light and sound within new media art.</p><p>Through an invocation of illusion, the works articulate abstract narratives formed by the ways energy acts upon different sensory subjects, while reimagining the boundaries of perception through the interplay of sound, light, space, and bodily experience. Within this imagined spectacle, reality and illusion, figuration and abstraction remain in a continuous state of flux, giving rise to a perceptual landscape that takes shape anew through each act of seeing and listening.</p></section>
+      </div>
+    </article>
+    <article class="wt" data-w="6" hidden>
+      <p class="wt-q">INCANDESCENCE / SOMNAMBULIST</p>
+      <div class="wt-cols">
+        <section lang="zh-Hant"><h4>概念介紹</h4><p>以個人品牌 cynthia© 推出的透明 AirPods 耳機殼與壓克力吊飾，共兩款。INCANDESCENCE（n.）意指「高溫所產生的光」，SOMNAMBULIST（n.）意指「夢遊者」。耳機殼以手寫感的字體搭配字典式的詞性與釋義，像一張隨身攜帶的單字卡；吊飾延伸同樣的單字，外圍加上白色描邊與藍色陰影，可以掛在耳機殼或包包上成套使用。</p><p>出貨使用牛皮紙盒、麻繩與 cynthia© 品牌貼紙包裝。</p></section>
+        <section lang="en"><h4>Design Concept</h4><p>Clear AirPods cases and acrylic charms released under my personal brand, cynthia©, in two designs. INCANDESCENCE (n.) means “light produced by high temperatures”; SOMNAMBULIST (n.) means “a person who sleepwalks.” Each case pairs hand-drawn lettering with a dictionary-style definition, like a word card you carry with you. The charms carry the same words, outlined in white with a blue shadow, and can hang from the case or a bag as a matching set.</p><p>Orders were packed in kraft boxes tied with twine and sealed with cynthia© labels.</p></section>
+      </div>
+    </article>
+    <img class="c1" alt=""><img class="c2" alt="">
+    <div class="gal"></div>
+  </div>
+</div>
+
+<div class="vj-tag" aria-live="polite"><i></i><span>VJ MODE　120 BPM　press V to exit</span></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+<script src="assets/works-data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
