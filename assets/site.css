@@ -201,11 +201,14 @@ figure.portrait{position:sticky;top:96px;margin:0}
 .case .gal .gal-label span{text-transform:uppercase;margin-right:12px}
 .case .gal img{width:100%;margin:0;aspect-ratio:3/4;object-fit:cover;grid-column:span 4}
 .case .gal img.half{grid-column:span 6;aspect-ratio:4/3}
+.case .gal img.hp{grid-column:span 6;aspect-ratio:3/4}
+.case .cv{display:block;width:100%;aspect-ratio:16/9;margin-bottom:16px;background:#000;border:1px solid var(--line)}
+.case .cv[hidden],.case .c1[hidden]{display:none}
 .case .gal img.q{grid-column:span 3}
 .case .gal img.t{grid-column:span 4;aspect-ratio:4/3}
 .case .gal img.ts{grid-column:span 4;aspect-ratio:auto}
 .case .gal img.wide{grid-column:1/-1;aspect-ratio:auto}
-@media (max-width:760px){.gal{grid-template-columns:1fr}.case .gal img,.case .gal img.half,.case .gal img.wide,.case .gal img.q,.case .gal img.t,.case .gal img.ts{grid-column:auto;aspect-ratio:auto}}
+@media (max-width:760px){.gal{grid-template-columns:1fr}.case .gal img,.case .gal img.half,.case .gal img.hp,.case .gal img.wide,.case .gal img.q,.case .gal img.t,.case .gal img.ts{grid-column:auto;aspect-ratio:auto}}
 .wt{margin:0 0 56px;padding-top:32px;border-top:1px solid var(--line)}
 .wt-q{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.6vw,34px);line-height:1.3;margin-bottom:28px}
 .wt-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 56px}

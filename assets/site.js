@@ -233,12 +233,16 @@ if (fine) {
     cs.querySelector('.meta').innerHTML = w.meta + '<span class="en-line" style="margin-top:.6em">' + w.metaEn + '</span>';
     cs.querySelectorAll('.wt').forEach(a => a.hidden = +a.dataset.w !== i);
     const c1 = cs.querySelector('.c1'), c2 = cs.querySelector('.c2');
-    c1.src = w.hero || w.cover; c1.alt = w.zh + ' 作品照';
+    // 有錄像的作品：主圖換成影片播放器
+    const v = cs.querySelector('.cv');
+    v.hidden = !w.video; c1.hidden = !!w.video;
+    if (w.video) { v.poster = w.poster || w.cover; v.src = w.video; v.setAttribute('aria-label', w.zh + ' 錄像'); c1.removeAttribute('src'); }
+    else { stopVideo(); c1.src = w.hero || w.cover; c1.alt = w.zh + ' 作品照'; }
     c2.hidden = !w.detail; if (w.detail) { c2.src = w.detail; c2.alt = w.zh + ' 設計說明版面'; } else c2.removeAttribute('src');
     const aw = cs.querySelector('.case-awards');
     aw.hidden = !(w.awards && w.awards.length);
     aw.innerHTML = (w.awards || []).map(k => `<img src="${AWARDS[k].src}" alt="${AWARDS[k].alt}">`).join('');
-    cs.querySelector('.gal').innerHTML = (w.gallery || []).map(g => g.label ? `<p class="gal-label"><span>${g.en}</span>${g.label}</p>` : `<img src="${g.src}" alt="${g.alt}" loading="lazy"${g.wide ? ' class="wide"' : g.half ? ' class="half"' : g.q ? ' class="q"' : g.t ? ' class="t"' : g.ts ? ' class="ts"' : ''}>`).join('');
+    cs.querySelector('.gal').innerHTML = (w.gallery || []).map(g => g.label ? `<p class="gal-label"><span>${g.en}</span>${g.label}</p>` : `<img src="${g.src}" alt="${g.alt}" loading="lazy"${g.wide ? ' class="wide"' : g.half ? ' class="half"' : g.hp ? ' class="hp"' : g.q ? ' class="q"' : g.t ? ' class="t"' : g.ts ? ' class="ts"' : ''}>`).join('');
     cs.scrollTop = 0;
     gsap.set(cs, {visibility:'visible'});
     gsap.to(cs, {clipPath:'inset(0% 0 0 0)', duration:reduce ? 0 : .9, ease:'expo.inOut', overwrite:true});
@@ -247,7 +251,9 @@ if (fine) {
     cs.querySelector('.close').focus({preventScroll:true});
     cs.style.visibility = 'visible';
   }
+  function stopVideo(){ const v = cs.querySelector('.cv'); v.pause(); if (v.hasAttribute('src')) { v.removeAttribute('src'); v.load(); } }
   function hideCase(){
+    stopVideo();
     const i = WORKS.indexOf(caseOpen), card = document.querySelector(`#cat .card[data-i="${i}"]`);
     caseOpen = null; document.title = pageTitle;
     gsap.to(cs, {clipPath:'inset(100% 0 0 0)', duration:reduce ? 0 : .7, ease:'expo.inOut', overwrite:true, onComplete:() => gsap.set(cs, {visibility:'hidden'})});

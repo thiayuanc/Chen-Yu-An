@@ -95,6 +95,17 @@ const WORKS = [
      {src:'img/product/airpods-photo-pack.jpg', alt:'耳機殼夾鏈袋包裝', ts:1},
      {src:'img/product/airpods-photo-boxes.jpg', alt:'cynthia© 牛皮紙盒出貨包裝', ts:1},
      {src:'img/product/airpods-photo-labels.jpg', alt:'cynthia© 品牌貼紙', ts:1}
+   ]},
+  {cat:'video', slug:'ethereal-currents', zh:'靈息流變', en:'Ethereal Currents', cover:'img/ethereal/ethereal-06.jpg', detail:'',
+   video:'img/ethereal/ethereal-currents.mp4', poster:'img/ethereal/ethereal-poster.jpg',
+   meta:'錄像裝置／2025。TouchDesigner 粒子影像、投影、香爐、盤香、衣物、紅布、LED 展示燈。',
+   metaEn:'Video installation, 2025. TouchDesigner particle imagery, projection, incense burner, coil incense, garments, red cloth, LED display light.',
+   gallery:[
+     {src:'img/ethereal/ethereal-06.jpg', alt:'靈息流變 展出紀錄：投影的粒子人形與香爐', wide:1},
+     {src:'img/ethereal/ethereal-10.jpg', alt:'展出紀錄：紅布上的衣物與香爐', half:1},
+     {src:'img/ethereal/ethereal-05.jpg', alt:'側光照射下的煙霧', half:1},
+     {src:'img/ethereal/ethereal-08.jpg', alt:'燃燒中的盤香', half:1},
+     {src:'img/ethereal/ethereal-07.jpg', alt:'以手機介面控制影像', half:1}
    ]}
 ];
 /* 獎項 logo（檔案放在 img/awards/） */
