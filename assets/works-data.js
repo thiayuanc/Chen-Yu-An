@@ -65,9 +65,6 @@ const WORKS = [
      {src:'img/astro/astro-detail-logo.jpg', alt:'局部：ASTRONAUT 標題字體', half:1},
      {src:'img/astro/astro-poster.jpg', alt:'時間中的星際舞者 ASTRONAUT 海報完稿', wide:1}
    ]},
-  {cat:'graphic', type:'poster', zh:'獨特性', en:'UNIQUENESS', cover:'cyaworks-08.jpg', detail:'cyaworks-09.jpg',
-   meta:'海報設計／印刷 297×420mm／2023。數位影像合成。',
-   metaEn:'Poster design, print 297×420mm, 2023. Digital image compositing.'},
   {cat:'graphic', type:'visual', zh:'關渡光藝術節主視覺「幻響 2026」', en:'2026 KuanDu Light Art Festival — ILLUSONIC', cover:'img/kuandu/kuandu-cover.jpg', hero:'img/kuandu/kuandu-kv.jpg', detail:'',
    meta:'主視覺設計／2026 關渡光藝術節。延伸應用：大型背板、A 型落地告示牌、海報、路燈旗、A3 摺頁、酷卡、活動網站、Facebook 與 Instagram 社群視覺。',
    metaEn:'Key visual, 2026 KuanDu Light Art Festival. Applications: large backdrop, A-frame sign, poster, street-lamp banners, A3 leaflet, postcards, event website, Facebook and Instagram visuals.',
