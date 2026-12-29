@@ -168,7 +168,7 @@ if (fine) {
   addEventListener('scroll', () => onScroll(document, Math.max(0, scrollY)), {passive:true});
   if (cat) cat.addEventListener('scroll', () => onScroll(cat, Math.max(0, cat.scrollTop)), {passive:true});
   // 切換分類或用鍵盤移到選單時，選單要在
-  addEventListener('hashchange', () => bar.classList.remove('up', 'solid'));
+  addEventListener('hashchange', () => { bar.classList.remove('up'); bar.classList.toggle('solid', !!cat && cat.scrollTop >= 80); });
   bar.addEventListener('focusin', () => bar.classList.remove('up'));
 })();
 
@@ -223,9 +223,12 @@ if (fine) {
 
   // 作品詳情
   const cs = document.querySelector('.case');
-  let opener = null;
+  // 每件作品有自己的網址（#work/slug）：上一頁會先回到作品列表
+  let caseOpen = null, viaList = false;
+  const pageTitle = document.title;
   function open(i){
     const w = WORKS[i];
+    caseOpen = w; document.title = w.zh + '｜' + pageTitle.split('｜').pop();
     cs.querySelector('.zh').innerHTML = keep(w.zh); cs.querySelector('.en').textContent = w.en;
     cs.querySelector('.meta').innerHTML = w.meta + '<span class="en-line" style="margin-top:.6em">' + w.metaEn + '</span>';
     cs.querySelectorAll('.wt').forEach(a => a.hidden = +a.dataset.w !== i);
@@ -238,16 +241,23 @@ if (fine) {
     cs.querySelector('.gal').innerHTML = (w.gallery || []).map(g => g.label ? `<p class="gal-label"><span>${g.en}</span>${g.label}</p>` : `<img src="${g.src}" alt="${g.alt}" loading="lazy"${g.wide ? ' class="wide"' : g.half ? ' class="half"' : g.q ? ' class="q"' : g.t ? ' class="t"' : g.ts ? ' class="ts"' : ''}>`).join('');
     cs.scrollTop = 0;
     gsap.set(cs, {visibility:'visible'});
-    gsap.to(cs, {clipPath:'inset(0% 0 0 0)', duration:reduce ? 0 : .9, ease:'expo.inOut'});
+    gsap.to(cs, {clipPath:'inset(0% 0 0 0)', duration:reduce ? 0 : .9, ease:'expo.inOut', overwrite:true});
     gsap.to(pv, {opacity:0, duration:.2});
     document.body.style.overflow = 'hidden';
     cs.querySelector('.close').focus({preventScroll:true});
     cs.style.visibility = 'visible';
   }
-  function close(){
-    gsap.to(cs, {clipPath:'inset(100% 0 0 0)', duration:reduce ? 0 : .7, ease:'expo.inOut', onComplete:() => gsap.set(cs, {visibility:'hidden'})});
+  function hideCase(){
+    const i = WORKS.indexOf(caseOpen), card = document.querySelector(`#cat .card[data-i="${i}"]`);
+    caseOpen = null; document.title = pageTitle;
+    gsap.to(cs, {clipPath:'inset(100% 0 0 0)', duration:reduce ? 0 : .7, ease:'expo.inOut', overwrite:true, onComplete:() => gsap.set(cs, {visibility:'hidden'})});
     document.body.style.overflow = catOpen ? 'hidden' : '';
-    opener && opener.focus({preventScroll:true});
+    if (card) card.focus({preventScroll:true});
+  }
+  // 從列表點進來的：等於按上一頁；直接開網址進來的：回到該作品的分類
+  function close(){
+    if (!caseOpen) return;
+    if (viaList) { viaList = false; history.back(); } else location.hash = '#' + caseOpen.cat;
   }
   /* ---------- 分類頁（works.html#類別） ---------- */
   const cat = document.getElementById('cat'), grid = cat.querySelector('.grid'), tabs = cat.querySelector('.cat-tabs'), next = cat.querySelector('.cat-next'), fl = cat.querySelector('.filters');
@@ -286,19 +296,25 @@ if (fine) {
     next.querySelector('.en').textContent = n.en; next.querySelector('.zh').textContent = n.zh;
   }
   function route(){
-    const m = location.hash.match(/^#(?:works\/)?(\w+)(?:\/(\w+))?/), k = m && CATS.some(c => c.key === m[1]) ? m[1] : null;
+    const wm = location.hash.match(/^#work\/([\w-]+)/), work = wm && WORKS.find(w => w.slug === wm[1]);
+    const back = !!caseOpen && !work;
+    if (back) hideCase();
+    const m = work ? [0, work.cat] : location.hash.match(/^#(?:works\/)?(\w+)(?:\/(\w+))?/), k = m && CATS.some(c => c.key === m[1]) ? m[1] : null;
+    // 開關作品時，底下的列表（篩選、排序、捲動位置）保持原樣
+    if (k && k === catOpen && (work || back)) { if (work) open(WORKS.indexOf(work)); return; }
     if (k) {
       fill(k); cat.scrollTop = 0;
       if (m[2]) { const b = fl.querySelector(`[data-t="${m[2]}"]`); if (k === 'graphic' && b && !b.disabled) pick(b); }
       if (!catOpen) {
         gsap.set(cat, {visibility:'visible'});
-        gsap.to(cat, {clipPath:'inset(0% 0 0 0)', duration:reduce ? 0 : .9, ease:'expo.inOut'});
+        gsap.to(cat, {clipPath:'inset(0% 0 0 0)', duration:reduce || work ? 0 : .9, ease:'expo.inOut'});
         gsap.to(pv, {opacity:0, duration:.2});
         document.body.style.overflow = 'hidden';
       }
-      if (!reduce) gsap.from(cat.querySelectorAll('.cat-head > *, .card, .empty, .feat'), {y:40, opacity:0, duration:.9, stagger:.06, ease:'expo.out', delay:catOpen ? 0 : .45});
+      if (!reduce && !work) gsap.from(cat.querySelectorAll('.cat-head > *, .card, .empty, .feat'), {y:40, opacity:0, duration:.9, stagger:.06, ease:'expo.out', delay:catOpen ? 0 : .45});
       catOpen = k;
       cat.focus({preventScroll:true});
+      if (work) open(WORKS.indexOf(work));
     } else if (catOpen) {
       catOpen = null;
       gsap.to(cat, {clipPath:'inset(100% 0 0 0)', duration:reduce ? 0 : .7, ease:'expo.inOut', onComplete:() => { gsap.set(cat, {visibility:'hidden'}); if (gen) { gen.remove(); gen = null; } }});
@@ -306,7 +322,7 @@ if (fine) {
     }
   }
   addEventListener('hashchange', route); route();
-  grid.addEventListener('click', e => { const c = e.target.closest('.card'); if (c) { opener = c; open(+c.dataset.i); } });
+  grid.addEventListener('click', e => { const c = e.target.closest('.card'); if (c) { viaList = true; location.hash = '#work/' + WORKS[+c.dataset.i].slug; } });
   cs.querySelector('.close').addEventListener('click', close);
   function renumber(){ [...grid.querySelectorAll('.card')].filter(c => !c.hidden).forEach((c, j) => c.querySelector('.cap i').textContent = pad(j + 1)); }
   function sortCards(dir){
@@ -335,7 +351,7 @@ if (fine) {
   }
   addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
-    if (cs.style.visibility === 'visible') close();
+    if (caseOpen) close();
     else if (catOpen && !field.vj) location.hash = '#all';
   });
 })();

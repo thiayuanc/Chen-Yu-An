@@ -17,8 +17,9 @@ const CATS = [
    feature:{video:'vj-01.mp4', poster:'vj-poster.jpg', zh:'現場影像', en:'Live Visuals', meta:'VJ 設計／即時影像'}}
 ];
 
+/* slug＝作品自己的網址：works.html#work/slug，每件不能重複，上線後不要改 */
 const WORKS = [
-  {cat:'graphic', type:'poster', zh:'540無聲求助手勢', en:'THE VIOLENCE AT HOME SIGNAL FOR HELP.', cover:'cyahomebg02.jpg', detail:'',
+  {cat:'graphic', type:'poster', slug:'signal-for-help', zh:'540無聲求助手勢', en:'THE VIOLENCE AT HOME SIGNAL FOR HELP.', cover:'cyahomebg02.jpg', detail:'',
    meta:'海報設計／印刷 297×420mm／2022。手部攝影、鎖鏈、童軍繩、透氣膠布、數位影像合成。',
    metaEn:'Poster design, print 297×420mm, 2022. Hand photography, chains, scout rope, medical tape, digital image compositing.',
    awards:['golden','tts'],
@@ -32,7 +33,7 @@ const WORKS = [
      {src:'img/540/violence-hand-rope.jpg', alt:'手部實拍：童軍繩綑綁的手'},
      {src:'img/540/violence-hand-tape.jpg', alt:'手部實拍：透氣膠布纏繞的拳頭'}
    ]},
-  {cat:'graphic', type:'poster', zh:'塑膠污染威脅海洋生物', en:'Plastic Pollution is Killing Marine Life.', cover:'cyaworks-06.jpg', hero:'img/plastic/plastic-hero.jpg', detail:'',
+  {cat:'graphic', type:'poster', slug:'plastic-pollution', zh:'塑膠污染威脅海洋生物', en:'Plastic Pollution is Killing Marine Life.', cover:'cyaworks-06.jpg', hero:'img/plastic/plastic-hero.jpg', detail:'',
    meta:'海報設計／印刷 297×420mm／2022。塑膠袋攝影、數位影像合成。',
    metaEn:'Poster design, print 297×420mm, 2022. Plastic bag photography, digital image compositing.',
    gallery:[
@@ -41,7 +42,7 @@ const WORKS = [
      {src:'img/plastic/plastic-detail-tail.jpg', alt:'局部：半透明塑膠袋拼成的尾鰭'},
      {src:'img/plastic/plastic-detail-title.jpg', alt:'局部：標題 Plastic Pollution is Killing Marine Life. 與 Ocean Conservancy 資訊欄', wide:1}
    ]},
-  {cat:'graphic', type:'poster', zh:'境由心起', en:'It’s all depends on your heart.', cover:'cyaworks-10.jpg', detail:'',
+  {cat:'graphic', type:'poster', slug:'state-of-mind', zh:'境由心起', en:'It’s all depends on your heart.', cover:'cyaworks-10.jpg', detail:'',
    meta:'海報設計／印刷 297×420mm／2023。攝影、數位影像合成。',
    metaEn:'Poster design, print 297×420mm, 2023. Photography, digital image compositing.',
    awards:['golden','tts'],
@@ -54,7 +55,7 @@ const WORKS = [
      {src:'img/heart/heart-process-2.jpg', alt:'製作過程：毛線與圖釘固定'},
      {src:'img/heart/heart-process-3.jpg', alt:'製作過程：毛線拉線'}
    ]},
-  {cat:'graphic', type:'poster', zh:'時間中的星際舞者', en:'ASTRONAUT', cover:'img/astro/astro-cover.jpg', hero:'img/astro/astro-hero.jpg', detail:'',
+  {cat:'graphic', type:'poster', slug:'astronaut', zh:'時間中的星際舞者', en:'ASTRONAUT', cover:'img/astro/astro-cover.jpg', hero:'img/astro/astro-hero.jpg', detail:'',
    meta:'海報設計／印刷 297×420mm／2023。數位影像合成。',
    metaEn:'Poster design, print 297×420mm, 2023. Digital image compositing.',
    gallery:[
@@ -65,7 +66,7 @@ const WORKS = [
      {src:'img/astro/astro-detail-logo.jpg', alt:'局部：ASTRONAUT 標題字體', half:1},
      {src:'img/astro/astro-poster.jpg', alt:'時間中的星際舞者 ASTRONAUT 海報完稿', wide:1}
    ]},
-  {cat:'graphic', type:'visual', zh:'關渡光藝術節主視覺「幻響 2026」', en:'2026 KuanDu Light Art Festival — ILLUSONIC', cover:'img/kuandu/kuandu-cover.jpg', hero:'img/kuandu/kuandu-kv.jpg', detail:'',
+  {cat:'graphic', type:'visual', slug:'illusonic-2026', zh:'關渡光藝術節主視覺「幻響 2026」', en:'2026 KuanDu Light Art Festival — ILLUSONIC', cover:'img/kuandu/kuandu-cover.jpg', hero:'img/kuandu/kuandu-kv.jpg', detail:'',
    meta:'主視覺設計／2026 關渡光藝術節。延伸應用：大型背板、A 型落地告示牌、海報、路燈旗、A3 摺頁、酷卡、活動網站、Facebook 與 Instagram 社群視覺。',
    metaEn:'Key visual, 2026 KuanDu Light Art Festival. Applications: large backdrop, A-frame sign, poster, street-lamp banners, A3 leaflet, postcards, event website, Facebook and Instagram visuals.',
    gallery:[
@@ -84,7 +85,7 @@ const WORKS = [
      {src:'img/kuandu/kuandu-photo-aframe-night.jpg', alt:'關渡光藝術節 夜間告示牌實拍', q:1},
      {src:'img/kuandu/kuandu-photo-lightbox.jpg', alt:'關渡光藝術節 夜間展示實拍', q:1}
    ]},
-  {cat:'graphic', type:'product', zh:'cynthia© 耳機殼與吊飾', en:'INCANDESCENCE / SOMNAMBULIST', cover:'img/product/airpods-cover.jpg', hero:'img/product/charms-set.jpg', detail:'',
+  {cat:'graphic', type:'product', slug:'incandescence-somnambulist', zh:'cynthia© 耳機殼與吊飾', en:'INCANDESCENCE / SOMNAMBULIST', cover:'img/product/airpods-cover.jpg', hero:'img/product/charms-set.jpg', detail:'',
    meta:'產品設計／透明 AirPods 耳機殼、壓克力吊飾／2022。字體設計、包裝設計。',
    metaEn:'Product design, clear AirPods cases and acrylic charms, 2022. Lettering, packaging design.',
    gallery:[

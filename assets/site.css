@@ -288,3 +288,6 @@ header{transition:transform .45s cubic-bezier(.2,.7,.2,1),background-color .3s}
 header.up{transform:translateY(-101%)}
 header.solid{mix-blend-mode:normal;background:var(--oxblood);border-bottom:1px solid var(--line)}
 @media (prefers-reduced-motion:reduce){header{transition:none}}
+/* 作品內頁的關閉按鈕固定在右上角 */
+.case .close{position:fixed;top:24px;right:max(var(--gut),calc((100vw - 1320px)/2 + var(--gut)));z-index:2;background:var(--oxblood)}
+.case h3{padding-right:130px}
