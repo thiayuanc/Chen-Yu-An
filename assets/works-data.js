@@ -22,7 +22,7 @@ const WORKS = [
   {cat:'graphic', type:'poster', slug:'signal-for-help', zh:'540無聲求助手勢', en:'THE VIOLENCE AT HOME SIGNAL FOR HELP.', cover:'img/540/violence-trifold.jpg', detail:'',
    meta:'海報設計／印刷 297×420mm／2022。手部攝影、鎖鏈、童軍繩、透氣膠布、數位影像合成。',
    metaEn:'Poster design, print 297×420mm, 2022. Hand photography, chains, scout rope, medical tape, digital image compositing.',
-   awards:['golden','tts'],
+   awards:[{k:'golden', url:'https://gda.appedu.com.tw/p/447/gqsgk63aapd6qxf5'},'tts'],
    hero:'img/540/violence-trifold.jpg',
    gallery:[
      {src:'img/540/violence-mockup-chain.jpg', alt:'540無聲求助手勢 海報實體：鎖鏈', wide:1},
