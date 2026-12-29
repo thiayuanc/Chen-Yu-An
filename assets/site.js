@@ -191,7 +191,7 @@ if (fine) {
   if (!list) return;
 
   CATS.forEach((c, ci) => {
-    const ws = inCat(c.key), cover = (ws[0] && ws[0].cover) || (c.feature && c.feature.poster), count = ws.length || (c.feature ? 1 : 0);
+    const ws = inCat(c.key), cover = (ws[0] && ws[0].cover) || (c.feature && c.feature.poster), count = ws.length + (c.feature ? 1 : 0);
     const a = document.createElement('a');
     a.className = 'row'; a.href = '#' + c.key; a.setAttribute('role','listitem'); a.dataset.cover = cover || '';
     a.innerHTML = `<span class="t"><span class="idx">${pad(ci + 1)}</span><span class="zh">${c.zh}</span><span class="en">${c.en}</span></span>
@@ -242,7 +242,7 @@ if (fine) {
     const aw = cs.querySelector('.case-awards');
     aw.hidden = !(w.awards && w.awards.length);
     aw.innerHTML = (w.awards || []).map(k => `<img src="${AWARDS[k].src}" alt="${AWARDS[k].alt}">`).join('');
-    cs.querySelector('.gal').innerHTML = (w.gallery || []).map(g => g.label ? `<p class="gal-label"><span>${g.en}</span>${g.label}</p>` : `<img src="${g.src}" alt="${g.alt}" loading="lazy"${g.wide ? ' class="wide"' : g.half ? ' class="half"' : g.hp ? ' class="hp"' : g.q ? ' class="q"' : g.t ? ' class="t"' : g.ts ? ' class="ts"' : ''}>`).join('');
+    cs.querySelector('.gal').innerHTML = (w.gallery || []).map(g => g.label ? `<p class="gal-label"><span>${g.en}</span>${g.label}</p>` : g.video ? `<video class="gv" controls playsinline preload="none" poster="${g.poster}" src="${g.video}" aria-label="${g.alt}"></video>` : `<img src="${g.src}" alt="${g.alt}" loading="lazy"${g.wide ? ' class="wide"' : g.half ? ' class="half"' : g.hp ? ' class="hp"' : g.q ? ' class="q"' : g.t ? ' class="t"' : g.ts ? ' class="ts"' : ''}>`).join('');
     cs.scrollTop = 0;
     gsap.set(cs, {visibility:'visible'});
     gsap.to(cs, {clipPath:'inset(0% 0 0 0)', duration:reduce ? 0 : .9, ease:'expo.inOut', overwrite:true});
@@ -251,7 +251,10 @@ if (fine) {
     cs.querySelector('.close').focus({preventScroll:true});
     cs.style.visibility = 'visible';
   }
-  function stopVideo(){ const v = cs.querySelector('.cv'); v.pause(); if (v.hasAttribute('src')) { v.removeAttribute('src'); v.load(); } }
+  function stopVideo(){ const v = cs.querySelector('.cv'); v.pause(); if (v.hasAttribute('src')) { v.removeAttribute('src'); v.load(); }
+    cs.querySelectorAll('.gv').forEach(x => { x.pause(); x.removeAttribute('src'); x.load(); }); }
+  // 同一頁有多支影片時，一次只播一支
+  cs.addEventListener('play', e => cs.querySelectorAll('video').forEach(x => { if (x !== e.target) x.pause(); }), true);
   function hideCase(){
     stopVideo();
     const i = WORKS.indexOf(caseOpen), card = document.querySelector(`#cat .card[data-i="${i}"]`);
@@ -277,15 +280,16 @@ if (fine) {
     cat.querySelector('.desc').innerHTML = c.desc + `<span class="en-line" style="margin-top:.6em">${c.descEn}</span>`;
     if (gen) { gen.remove(); gen = null; }
     tabs.querySelectorAll('a').forEach(a => a.dataset.k === k ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
+    const card = (w, j) => `<button class="card" type="button" data-i="${w.i}" data-t="${w.type || ''}" data-y="${(w.meta.match(/20\d\d/) || ['0'])[0]}">
+        <span class="ph"><img src="${w.cover}" alt="${w.zh}" loading="lazy"></span>
+        <span class="cap"><i>${pad(j + 1)}</i><span class="zh">${keep(w.zh)}</span><span class="en">${w.en}</span><span class="m">${w.meta.split('。')[0]}</span></span></button>`;
     if (c.feature) {
       const f = c.feature;
       grid.innerHTML = `<figure class="feat"><div class="stage"><span class="stage-hint">滑過：拉伸畫面　按住：定格重複<span class="en-line">Hover to stretch · hold to stutter</span></span><i class="gen-cap">p5.js · live footage</i></div>
-        <figcaption class="cap"><i>01</i><span class="zh">${f.zh}</span><span class="en">${f.en}</span><span class="m">${f.meta}</span></figcaption></figure>`;
+        <figcaption class="cap"><i>01</i><span class="zh">${f.zh}</span><span class="en">${f.en}</span><span class="m">${f.meta}</span></figcaption></figure>` + ws.map((w, j) => card(w, j + 1)).join('');
       gen = makeGen(k, grid.querySelector('.stage'));
     } else {
-    grid.innerHTML = ws.length ? ws.map((w, j) => `<button class="card" type="button" data-i="${w.i}" data-t="${w.type || ''}" data-y="${(w.meta.match(/20\d\d/) || ['0'])[0]}">
-        <span class="ph"><img src="${w.cover}" alt="${w.zh}" loading="lazy"></span>
-        <span class="cap"><i>${pad(j + 1)}</i><span class="zh">${keep(w.zh)}</span><span class="en">${w.en}</span><span class="m">${w.meta.split('。')[0]}</span></span></button>`).join('')
+    grid.innerHTML = ws.length ? ws.map(card).join('')
       : `<div class="empty"><div class="gen-txt"><strong>Coming soon</strong><span>作品整理中</span></div><i class="gen-cap">p5.js · ${GEN_CAP[k]}</i></div>`;
     if (!ws.length) gen = makeGen(k, grid.querySelector('.empty'));
     }
