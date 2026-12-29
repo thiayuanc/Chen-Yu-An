@@ -294,3 +294,5 @@ header.solid{mix-blend-mode:normal;background:var(--oxblood);border-bottom:1px s
 /* 作品內頁的關閉按鈕固定在右上角 */
 .case .close{position:fixed;top:24px;right:max(var(--gut),calc((100vw - 1320px)/2 + var(--gut)));z-index:2;background:var(--oxblood)}
 .case h3{padding-right:130px}
+@media (max-width:400px){header nav{gap:9px;font-size:13px}header .logo img{width:66px}}
+@media (max-width:340px){header nav{gap:7px;font-size:12px}}
