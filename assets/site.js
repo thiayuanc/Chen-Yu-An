@@ -328,60 +328,7 @@ addEventListener('keydown', e => {
 });
 
 /* =========================================================
-   5. p5.js：肖像訊號干擾（不標示，滑過照片才會發現）
-   游標所在的水平帶會被切成掃描線並左右錯位，
-   一道細紅線跟著游標；離開後照片恢復原樣。
-   ========================================================= */
-if (document.getElementById('portrait')) new p5(p => {
-  const frame = document.getElementById('portrait');
-  const img = frame.querySelector('img');
-  let mx = 0, my = 0, sy = 0, inside = false, heat = 0;
-  p.setup = () => {
-    const c = p.createCanvas(frame.clientWidth, frame.clientHeight);
-    c.parent(frame);
-    p.pixelDensity(Math.min(2, window.devicePixelRatio));
-    const pos = e => { const b = frame.getBoundingClientRect(); mx = e.clientX - b.left; my = e.clientY - b.top; };
-    frame.addEventListener('pointerenter', e => { pos(e); sy = my; inside = true; });
-    frame.addEventListener('pointermove', e => { pos(e); inside = true; });
-    frame.addEventListener('pointerleave', () => { inside = false; });
-    p.noLoop();
-    frame.addEventListener('pointerenter', () => p.loop());
-  };
-  p.windowResized = () => p.resizeCanvas(frame.clientWidth, frame.clientHeight);
-  p.draw = () => {
-    heat = p.lerp(heat, inside ? 1 : 0, inside ? .12 : .08);
-    sy = p.lerp(sy, my, .18);
-    if (!inside && heat < .01) { frame.classList.remove('live'); p.clear(); p.noLoop(); return; }
-    if (!img.complete || !img.naturalWidth) return;
-    frame.classList.add('live');
-    const ctx = p.drawingContext, W = p.width, H = p.height;
-    // 依 object-fit:cover 計算來源範圍
-    const ir = img.naturalWidth / img.naturalHeight, fr = W / H;
-    let sw = img.naturalWidth, sh = img.naturalHeight, sx0 = 0, sy0 = 0;
-    if (ir > fr) { sw = sh * fr; sx0 = (img.naturalWidth - sw) / 2; } else { sh = sw / fr; sy0 = (img.naturalHeight - sh) / 2; }
-    const k = sh / H, t = p.millis() * .001, band = H * .16, row = reduce ? 6 : 3;
-    p.clear();
-    ctx.drawImage(img, sx0, sy0, sw, sh, 0, 0, W, H);
-    for (let y = 0; y < H; y += row) {
-      const f = Math.exp(-((y - sy) ** 2) / (2 * band * band)) * heat;
-      if (f < .02) continue;
-      const dx = (Math.sin(y * .21 + t * 9) * 10 + Math.sin(y * .047 - t * 3) * 16) * f;
-      ctx.drawImage(img, sx0, sy0 + y * k, sw, row * k, dx, y, W, row);
-    }
-    // 掃描線與細紅線
-    ctx.save();
-    ctx.globalAlpha = .55 * heat;
-    ctx.fillStyle = 'rgba(28,8,9,.5)';
-    for (let y = Math.max(0, sy - band * 1.5); y < Math.min(H, sy + band * 1.5); y += 4) ctx.fillRect(0, y, W, 1);
-    ctx.globalAlpha = heat;
-    ctx.fillStyle = '#D23A33';
-    ctx.fillRect(0, sy, W, 1);
-    ctx.fillRect(mx - 0.5, sy - 6, 1, 12);
-    ctx.restore();
-  };
-}, document.getElementById('portrait'));
-/* =========================================================
-   6. p5.js：空分類的生成畫面（每類一種，跟分類性質呼應）
+   5. p5.js：空分類的生成畫面（每類一種，跟分類性質呼應）
    錄像＝掃描線、互動＝粒子格、VJ＝節拍波形；游標會影響畫面
    ========================================================= */
 function makeGen(k, el){
