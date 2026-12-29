@@ -57,8 +57,14 @@ section{position:relative}
 .about-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,6vw,96px);align-items:start;max-width:1320px;margin:0 auto}
 .about h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6vw,88px);line-height:1;margin-bottom:.6em}
 .about h1 span{font-family:var(--zh);font-size:.42em;color:var(--steel);margin-left:.6em;letter-spacing:.2em;vertical-align:middle}
-.bio p{font-size:17px;line-height:1.95;max-width:34em;margin-bottom:1.2em}
-.bio p.en{font-family:var(--ui);font-weight:300;font-size:15px;line-height:1.75;color:var(--steel);max-width:58ch}
+/* 寬度以「創作專長…VJ 等，」這一行為準，其他行左右對齊 */
+.bio{--bio-w:616px}
+.bio p{font-size:17px;line-height:1.95;max-width:var(--bio-w);margin-bottom:1.2em;text-align:justify}
+.nb{white-space:nowrap}
+.bio .awards{max-width:var(--bio-w)}
+@media (min-width:1100px){.about-grid{grid-template-columns:minmax(616px,6fr) minmax(0,5fr)}}
+.bio p.en{font-family:var(--ui);font-weight:300;font-size:15px;line-height:1.75;color:var(--steel);max-width:var(--bio-w)}
+@media (max-width:560px){.bio p.en{text-align:left}}
 .awards{margin-top:48px;border-top:1px solid var(--line)}
 .awards li{list-style:none;display:grid;grid-template-columns:4.5em 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-family:var(--ui);font-size:14px;line-height:1.5}
 .awards time{color:var(--steel);font-variant-numeric:tabular-nums}
