@@ -283,3 +283,8 @@ body.vj .home-nav{background:rgba(28,8,9,.45)}
 /* 作品標題「」內的字固定在下排，並修掉左引號前的空白 */
 .case h3 .nb{display:block;margin-left:-.5em}
 @media (max-width:480px){.case h3 .zh{font-size:6.2vw}}
+/* 上排選單：往下滑收起，往上滑出現（site.js 切換 .up / .solid） */
+header{transition:transform .45s cubic-bezier(.2,.7,.2,1),background-color .3s}
+header.up{transform:translateY(-101%)}
+header.solid{mix-blend-mode:normal;background:var(--oxblood);border-bottom:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){header{transition:none}}

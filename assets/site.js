@@ -152,6 +152,27 @@ if (fine) {
 }
 
 /* =========================================================
+   3b. 上排選單：往下滑收起，往上滑出現；回到頂端一定顯示
+   ========================================================= */
+(() => {
+  const bar = document.querySelector('header'), last = new WeakMap();
+  const onScroll = (el, y) => {
+    const d = y - (last.get(el) || 0);
+    if (y < 80) { last.set(el, y); bar.classList.remove('up', 'solid'); return; }
+    if (Math.abs(d) < 6) return;          // 忽略手指或滾輪的微小抖動
+    last.set(el, y);
+    bar.classList.toggle('up', d > 0);
+    if (d < 0) bar.classList.add('solid');
+  };
+  const cat = document.getElementById('cat');
+  addEventListener('scroll', () => onScroll(document, Math.max(0, scrollY)), {passive:true});
+  if (cat) cat.addEventListener('scroll', () => onScroll(cat, Math.max(0, cat.scrollTop)), {passive:true});
+  // 切換分類或用鍵盤移到選單時，選單要在
+  addEventListener('hashchange', () => bar.classList.remove('up', 'solid'));
+  bar.addEventListener('focusin', () => bar.classList.remove('up'));
+})();
+
+/* =========================================================
    4. 作品清單：游標跟隨預覽＋速度造成的傾斜（物理感）
    ========================================================= */
 (() => {
