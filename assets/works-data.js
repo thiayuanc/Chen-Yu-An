@@ -19,13 +19,12 @@ const CATS = [
 
 /* slug＝作品自己的網址：works.html#work/slug，每件不能重複，上線後不要改 */
 const WORKS = [
-  {cat:'graphic', type:'poster', slug:'signal-for-help', zh:'540無聲求助手勢', en:'THE VIOLENCE AT HOME SIGNAL FOR HELP.', cover:'cyahomebg02.jpg', detail:'',
+  {cat:'graphic', type:'poster', slug:'signal-for-help', zh:'540無聲求助手勢', en:'THE VIOLENCE AT HOME SIGNAL FOR HELP.', cover:'img/540/violence-trifold.jpg', detail:'',
    meta:'海報設計／印刷 297×420mm／2022。手部攝影、鎖鏈、童軍繩、透氣膠布、數位影像合成。',
    metaEn:'Poster design, print 297×420mm, 2022. Hand photography, chains, scout rope, medical tape, digital image compositing.',
    awards:['golden','tts'],
    hero:'img/540/violence-trifold.jpg',
    gallery:[
-     {src:'cyahomebg02.jpg', alt:'540無聲求助手勢 海報主視覺', wide:1},
      {src:'img/540/violence-mockup-chain.jpg', alt:'540無聲求助手勢 海報實體：鎖鏈', wide:1},
      {src:'img/540/violence-mockup-rope.jpg', alt:'540無聲求助手勢 海報實體：童軍繩', wide:1},
      {src:'img/540/violence-mockup-tape.jpg', alt:'540無聲求助手勢 海報實體：透氣膠布', wide:1},
@@ -45,7 +44,7 @@ const WORKS = [
   {cat:'graphic', type:'poster', slug:'state-of-mind', zh:'境由心起', en:'It’s all depends on your heart.', cover:'cyaworks-10.jpg', detail:'',
    meta:'海報設計／印刷 297×420mm／2023。攝影、數位影像合成。',
    metaEn:'Poster design, print 297×420mm, 2023. Photography, digital image compositing.',
-   awards:['golden','tts'],
+   awards:[{k:'golden', url:'https://gda.appedu.com.tw/p/736/dl3k53qdds8hwptj'},'tts'],
    hero:'img/heart/heart-mockup.jpg',
    gallery:[
      {src:'img/heart/heart-poster-1.jpg', alt:'境由心起 海報一（愛／受）局部', wide:1},
