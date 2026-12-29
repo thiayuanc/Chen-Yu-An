@@ -97,7 +97,7 @@ const WORKS = [
      {src:'img/product/airpods-photo-labels.jpg', alt:'cynthia© 品牌貼紙', ts:1}
    ]},
   {cat:'video', slug:'ethereal-currents', zh:'靈息流變', en:'Ethereal Currents', cover:'img/ethereal/ethereal-06.jpg', detail:'',
-   video:'img/ethereal/ethereal-currents.mp4', poster:'img/ethereal/ethereal-poster.jpg',
+   video:'img/ethereal/ethereal-currents-1min.mp4', poster:'img/ethereal/ethereal-poster.jpg',
    meta:'錄像裝置、音像表演／2025。TouchDesigner 粒子影像、手機 OSC 即時控制、投影、香爐、盤香、衣物、紅布、LED 展示燈。',
    metaEn:'Video installation and audiovisual performance, 2025. TouchDesigner particle imagery, real-time phone control over OSC, projection, incense burner, coil incense, garments, red cloth, LED display light.',
    gallery:[
