@@ -96,7 +96,7 @@ section{position:relative}
 .awards li:has(a) span::after{content:" ↗";color:var(--signal);opacity:0;transition:opacity .3s}
 .awards li:has(a):hover span::after{opacity:1}
 /* VJ 模式（按 V） */
-body.vj .about,body.vj .works,body.vj .contact{background:rgba(28,8,9,.45);transition:background .6s}
+body.vj .about,body.vj .works,body.vj .services,body.vj .contact{background:rgba(28,8,9,.45);transition:background .6s}
 .vj-tag{position:fixed;left:var(--gut);bottom:20px;z-index:45;font-family:var(--ui);font-size:12px;letter-spacing:.08em;color:var(--bone);display:none;align-items:center;gap:10px}
 .vj-tag i{width:8px;height:8px;border-radius:50%;background:var(--signal)}
 body.vj .vj-tag{display:flex}
@@ -130,6 +130,24 @@ figure.portrait{position:sticky;top:96px;margin:0}
 .preview{position:fixed;left:0;top:0;width:min(34vw,460px);aspect-ratio:16/9;pointer-events:none;z-index:0;overflow:hidden;opacity:0;clip-path:inset(50% 0 50% 0)}
 .preview img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
 @media (hover:none){.preview{display:none}.row{grid-template-columns:1fr}.row .m{text-align:left}.row .thumb{display:block;margin-top:14px;aspect-ratio:16/9;object-fit:cover;width:100%}}
+
+/* ---------- Services ---------- */
+.services{padding:0 var(--gut) clamp(80px,14vh,160px);background:var(--oxblood);scroll-margin-top:80px}
+.services-in{max-width:1320px;margin:0 auto}
+.services h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6vw,88px);line-height:1;margin-bottom:32px}
+.services h2 span{font-family:var(--zh);font-size:.42em;color:var(--steel);margin-left:.6em;letter-spacing:.2em;vertical-align:middle}
+.sv{list-style:none;border-top:1px solid var(--line)}
+.sv>li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px clamp(24px,5vw,80px);padding:clamp(24px,4vh,40px) 0;border-bottom:1px solid var(--line)}
+.sv h3{font-weight:400}
+.sv h3 .zh{display:block;font-family:var(--zh);font-weight:600;font-size:clamp(22px,2.4vw,34px);line-height:1.25}
+.sv h3 .en{display:block;font-family:var(--serif);font-style:italic;font-size:clamp(16px,1.5vw,21px);color:var(--steel);margin-top:.3em}
+.sv p{font-family:var(--zh);font-size:16px;line-height:1.9;max-width:40em}
+.sv p.en-line{font-family:var(--ui);font-size:14px;line-height:1.7;margin-top:6px}
+.sv-links{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:18px;font-family:var(--ui);font-size:13px}
+.sv-links a{padding:4px 0;border-bottom:1px solid var(--signal);transition:color .2s}
+.sv-links a:hover{color:var(--signal)}
+.sv-links span{padding:4px 0;color:var(--steel)}
+@media (max-width:760px){.sv>li{grid-template-columns:1fr}}
 
 /* ---------- 分類頁 ---------- */
 .cat{position:fixed;inset:0;z-index:38;background:var(--oxblood);overflow-y:auto;outline:none;visibility:hidden;clip-path:inset(100% 0 0 0);overscroll-behavior:contain}
@@ -246,6 +264,11 @@ figure.portrait{position:sticky;top:96px;margin:0}
 .links a:hover{color:var(--bone)}
 footer{display:flex;justify-content:space-between;gap:16px;margin-top:120px;padding-top:16px;border-top:1px solid var(--line);font-family:var(--ui);font-size:12px;color:var(--steel)}
 
+.inquire{display:inline-flex;align-items:baseline;gap:.7em;margin-top:40px;padding:15px 28px;border:1px solid var(--signal);border-radius:999px;background:var(--signal);color:var(--bone);font-family:var(--ui);font-size:15px;transition:background .25s}
+.inquire:hover{background:transparent}
+.inquire-note{font-family:var(--ui);font-size:13px;line-height:1.7;color:var(--steel);margin-top:14px}
+@media (max-width:480px){header nav{gap:13px;font-size:14px}header .logo img{width:78px}.mail{font-size:8.4vw}}
+
 /* ---------- Loader ---------- */
 .loader{position:fixed;inset:0;z-index:100;background:var(--oxblood);display:grid;place-items:center;font-family:var(--ui);font-size:13px;color:var(--steel)}
 .loader .bar{width:min(40vw,320px);height:1px;background:var(--line);margin-top:14px;position:relative;overflow:hidden}
@@ -273,6 +296,7 @@ footer{display:flex;justify-content:space-between;gap:16px;margin-top:120px;padd
   <nav aria-label="Main">
     <a href="#about">About</a>
     <a href="#works">Works</a>
+    <a href="#services">Services</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
@@ -320,10 +344,61 @@ footer{display:flex;justify-content:space-between;gap:16px;margin-top:120px;padd
     <div class="preview" aria-hidden="true"><img alt=""></div>
   </section>
 
+  <!-- 服務：data-to 對應 WORKS 的「分類/小分類」；該類還沒有作品時會自動顯示「整理中」，作品上架後自動變成連結 -->
+  <section class="services" id="services" aria-labelledby="services-h">
+    <div class="services-in">
+      <h2 id="services-h">Services<span>服務</span></h2>
+      <ul class="sv">
+        <li>
+          <h3><span class="zh">平面設計</span><span class="en">Graphic Design</span></h3>
+          <div>
+            <p>活動主視覺與延伸應用、海報、社群圖文與 Banner、商品圖樣與包裝、型錄、規格表與展板。</p>
+            <p class="en-line" lang="en">Key visuals and their applications, posters, social graphics, product and packaging design, catalogues and display boards.</p>
+            <div class="sv-links"><a href="#works/graphic/visual" data-to="graphic/visual">視覺設計 Visual</a><a href="#works/graphic/poster" data-to="graphic/poster">海報 Poster</a><a href="#works/graphic/product" data-to="graphic/product">產品 Product</a></div>
+          </div>
+        </li>
+        <li>
+          <h3><span class="zh">動態與展演影像</span><span class="en">Motion, Visual Programming &amp; VJ</span></h3>
+          <div>
+            <p>動態圖像、動態文字與歌詞視覺；以 TouchDesigner 製作生成式與即時視覺；音樂展演現場影像、牆面與地面投影。</p>
+            <p class="en-line" lang="en">Motion graphics, kinetic type and lyric visuals, generative and real-time visuals in TouchDesigner, live visuals and projection.</p>
+            <div class="sv-links"><a href="#works/vj" data-to="vj">VJ 設計 VJ Design</a><span>動態設計 Motion　整理中</span></div>
+          </div>
+        </li>
+        <li>
+          <h3><span class="zh">影像剪輯</span><span class="en">Video Editing</span></h3>
+          <div>
+            <p>企業活動影片、短片剪輯與人名字卡設計，可依指定音樂對點剪輯。不含配樂與音效製作。</p>
+            <p class="en-line" lang="en">Corporate event videos, short films and name titles, cut to supplied music. Music and sound production not included.</p>
+            <div class="sv-links"><span>剪輯作品 Editing　整理中</span></div>
+          </div>
+        </li>
+        <li>
+          <h3><span class="zh">網站設計</span><span class="en">Web Design</span></h3>
+          <div>
+            <p>個人品牌、作品集與活動形象網站，負責視覺風格、版面架構、互動與動態規劃，含手機版面。</p>
+            <p class="en-line" lang="en">Personal brand, portfolio and event websites, covering visual style, layout, interaction and motion planning, and mobile layouts.</p>
+            <div class="sv-links"><a href="#top">本網站 This website</a></div>
+          </div>
+        </li>
+        <li>
+          <h3><span class="zh">AI 影像製作</span><span class="en">AI Image &amp; Film</span></h3>
+          <div>
+            <p>依專案需求提供 AI 情境圖與短片製作，含視覺設定、腳本、分鏡、生成與剪輯。</p>
+            <p class="en-line" lang="en">AI scene images and short films made to project needs, from visual direction, script and storyboard to generation and final edit.</p>
+            <div class="sv-links"><span>AI 影像作品 AI Works　整理中</span></div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
   <section class="contact" id="contact" aria-labelledby="contact-h">
     <div class="contact-in">
       <p class="lead" id="contact-h">合作、實習與作品洽詢<span class="en-line">For collaborations, internships and project inquiries</span></p>
       <div class="mail-row"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 6.5 12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><a class="mail" href="mailto:thiayuanc@gmail.com">thiayuanc@gmail.com</a></div>
+      <a class="inquire" href="mailto:thiayuanc@gmail.com?subject=%E5%B0%88%E6%A1%88%E6%B4%BD%E8%A9%A2%20Project%20inquiry&amp;body=%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%83%B3%E6%B4%BD%E8%A9%A2%E4%BB%A5%E4%B8%8B%E5%B0%88%E6%A1%88%EF%BC%9A%0D%0A%0D%0A%E7%94%A8%E9%80%94%20Purpose%EF%BC%9A%0D%0A%E8%A6%8F%E6%A0%BC%20Specifications%EF%BC%9A%0D%0A%E6%99%82%E7%A8%8B%20Timeline%EF%BC%9A%0D%0A%E9%A0%90%E7%AE%97%20Budget%EF%BC%9A%0D%0A%0D%0A%E5%85%B6%E4%BB%96%E8%AA%AA%E6%98%8E%E6%88%96%E5%8F%83%E8%80%83%E9%80%A3%E7%B5%90%20Notes%EF%BC%9A%0D%0A">洽詢專案 <span>Start a project</span></a>
+      <p class="inquire-note">信件內已附用途、規格、時程與預算欄位，填寫後寄出即可。<span class="en-line">Opens an email with fields for purpose, specifications, timeline and budget.</span></p>
       <div class="links">
         <a href="https://www.instagram.com/thiayuanc/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg>Instagram　thiayuanc</a>
         <a href="https://www.behance.net/thiayuanc" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5h5.2c1.9 0 3.1 1 3.1 2.6 0 1.1-.6 1.9-1.6 2.2 1.3.3 2.1 1.3 2.1 2.6 0 1.8-1.4 3-3.5 3H2.5zM5 8.6v2.5h2.4c.8 0 1.3-.5 1.3-1.25S8.2 8.6 7.4 8.6zm0 4.4v2.8h2.7c.9 0 1.5-.55 1.5-1.4S8.6 13 7.7 13zM14.3 7.2h5.4v1.3h-5.4zM17.1 9.9c2.3 0 3.6 1.6 3.6 4v.6h-5.4c.1 1.2.8 1.9 1.9 1.9.8 0 1.4-.4 1.6-1h1.8c-.4 1.6-1.7 2.5-3.4 2.5-2.3 0-3.8-1.5-3.8-4s1.5-4 3.7-4zm-1.7 3.3h3.4c-.1-1-.7-1.7-1.7-1.7s-1.6.7-1.7 1.7z" fill="currentColor"/></svg>Behance　thiayuanc</a>
@@ -699,6 +774,13 @@ if (fine) {
     if (cover) new Image().src = cover;
   });
 
+  // 服務區：沒有作品的分類先顯示「整理中」
+  document.querySelectorAll('.sv-links [data-to]').forEach(a => {
+    const [k, t] = a.dataset.to.split('/'), c = CATS.find(x => x.key === k);
+    const has = t ? WORKS.some(w => w.cat === k && w.type === t) : !!(c && (c.feature || inCat(k).length));
+    if (!has) { const s = document.createElement('span'); s.textContent = a.textContent + '　整理中'; a.replaceWith(s); }
+  });
+
   const pv = document.querySelector('.preview'), img = pv.querySelector('img');
   if (fine) {
     const qx = gsap.quickTo(pv, 'x', {duration:.6, ease:'power3'}), qy = gsap.quickTo(pv, 'y', {duration:.6, ease:'power3'});
@@ -785,9 +867,10 @@ if (fine) {
     next.querySelector('.en').textContent = n.en; next.querySelector('.zh').textContent = n.zh;
   }
   function route(){
-    const m = location.hash.match(/^#works\/(\w+)/), k = m && CATS.some(c => c.key === m[1]) ? m[1] : null;
+    const m = location.hash.match(/^#works\/(\w+)(?:\/(\w+))?/), k = m && CATS.some(c => c.key === m[1]) ? m[1] : null;
     if (k) {
       fill(k); cat.scrollTop = 0;
+      if (m[2]) { const b = fl.querySelector(`[data-t="${m[2]}"]`); if (k === 'graphic' && b && !b.disabled) pick(b); }
       if (!catOpen) {
         gsap.set(cat, {visibility:'visible'});
         gsap.to(cat, {clipPath:'inset(0% 0 0 0)', duration:reduce ? 0 : .9, ease:'expo.inOut'});
@@ -820,12 +903,17 @@ if (fine) {
       if (!reduce) gsap.from([...grid.querySelectorAll('.card')].filter(c => !c.hidden), {y:24, opacity:0, duration:.6, stagger:.05, ease:'expo.out'});
       return;
     }
+    const shown = pick(b);
+    if (!reduce) gsap.from(shown, {y:24, opacity:0, duration:.6, stagger:.05, ease:'expo.out'});
+  });
+  // 依小分類篩選（按鈕與 #works/graphic/poster 這類網址共用）
+  function pick(b){
     fl.querySelectorAll('[data-t]').forEach(x => x.setAttribute('aria-pressed', x === b));
     const t = b.dataset.t, shown = [];
     grid.querySelectorAll('.card').forEach(c => { c.hidden = t !== 'all' && c.dataset.t !== t; if (!c.hidden) shown.push(c); });
     shown.forEach((c, j) => c.querySelector('.cap i').textContent = pad(j + 1));
-    if (!reduce) gsap.from(shown, {y:24, opacity:0, duration:.6, stagger:.05, ease:'expo.out'});
-  });
+    return shown;
+  }
   addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     if (cs.style.visibility === 'visible') close();
