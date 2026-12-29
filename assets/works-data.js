@@ -112,15 +112,15 @@ const WORKS = [
    metaEn:'VJ performance visuals, 2026. L-shaped projection across wall and floor, 64-channel immersive sound performance. Visuals for the intro (co-created with 呂孟瑾), itch and 漩.',
    gallery:[
      {label:'開場　音樂：王子萱　影像：與呂孟瑾共同創作', en:'Intro — Off-Center Resonance'},
-     {video:'img/ocr/intro.mp4', poster:'img/ocr/intro-poster.jpg', alt:'非對稱共鳴 開場 影片'},
+     {video:'img/ocr/intro.mp4?v=2', poster:'img/ocr/intro-poster.jpg?v=2', alt:'非對稱共鳴 開場 影片'},
      {src:'img/ocr/intro-subbass.jpg', alt:'開場現場：紫色流體紋理延伸至地面', half:1},
      {src:'img/ocr/intro-glitch.jpg', alt:'開場現場：藍綠色光影', half:1},
      {label:'音樂：程典', en:'itch'},
-     {video:'img/ocr/itch.mp4', poster:'img/ocr/itch-poster.jpg', alt:'itch 影片'},
+     {video:'img/ocr/itch.mp4?v=2', poster:'img/ocr/itch-poster.jpg?v=2', alt:'itch 影片'},
      {src:'img/ocr/itch-lines.jpg', alt:'itch 現場：黑白訊號線條', half:1},
      {src:'img/ocr/itch-red.jpg', alt:'itch 現場：紅色數位頭像', half:1},
      {label:'音樂：陳芊妮', en:'漩'},
-     {video:'img/ocr/xuan.mp4', poster:'img/ocr/xuan-poster.jpg', alt:'漩 影片'},
+     {video:'img/ocr/xuan.mp4?v=2', poster:'img/ocr/xuan-poster.jpg?v=2', alt:'漩 影片'},
      {src:'img/ocr/xuan-white.jpg', alt:'漩 現場：白色光束', half:1},
      {src:'img/ocr/xuan-red.jpg', alt:'漩 現場：紅色地面與光束', half:1}
    ]}
