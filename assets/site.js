@@ -179,18 +179,18 @@ if (fine) {
   if (typeof WORKS === 'undefined') return;
   const list = document.querySelector('.works .list');
   const inCat = k => WORKS.map((w, i) => ({...w, i})).filter(w => w.cat === k && !w.unlisted);
+  // 還沒有作品的分類、小分類、服務連結先不顯示；在 WORKS 加入作品後會自動出現
+  const LIVE = CATS.filter(c => c.feature || inCat(c.key).length);
   // 標題裡「」內的字不拆行，換行時整組一起到下一排
   const keep = t => t.replace(/「[^」]*」/g, m => `<span class="nb">${m}</span>`);
   const pad = n => String(n).padStart(2, '0');
-  // 服務區：沒有作品的分類先顯示「整理中」
   document.querySelectorAll('.sv-links [data-to]').forEach(a => {
-    const [k, t] = a.dataset.to.split('/'), c = CATS.find(x => x.key === k);
-    const has = t ? WORKS.some(w => w.cat === k && w.type === t) : !!(c && (c.feature || inCat(k).length));
-    if (!has) { const s = document.createElement('span'); s.textContent = a.textContent + '　整理中'; a.replaceWith(s); }
+    const [k, t] = a.dataset.to.split('/');
+    if (!(t ? inCat(k).some(w => w.type === t) : LIVE.some(c => c.key === k))) a.remove();
   });
   if (!list) return;
 
-  CATS.forEach((c, ci) => {
+  LIVE.forEach((c, ci) => {
     const ws = inCat(c.key), cover = (ws[0] && ws[0].cover) || (c.feature && c.feature.poster), count = ws.length + (c.feature ? 1 : 0);
     const a = document.createElement('a');
     a.className = 'row'; a.href = '#' + c.key; a.setAttribute('role','listitem'); a.dataset.cover = cover || '';
@@ -272,10 +272,10 @@ if (fine) {
   const cat = document.getElementById('cat'), grid = cat.querySelector('.grid'), tabs = cat.querySelector('.cat-tabs'), next = cat.querySelector('.cat-next'), fl = cat.querySelector('.filters');
   let catOpen = null, gen = null;
   const GEN_CAP = {video:'scanline', interactive:'particle field', vj:'VJ footage · slit-scan'};
-  tabs.innerHTML = CATS.map(c => `<a href="#${c.key}" data-k="${c.key}">${c.en}　${c.zh}</a>`).join('');
+  tabs.innerHTML = LIVE.map(c => `<a href="#${c.key}" data-k="${c.key}">${c.en}　${c.zh}</a>`).join('');
   function fill(k){
-    const ci = CATS.findIndex(c => c.key === k), c = CATS[ci], ws = inCat(k), n = CATS[(ci + 1) % CATS.length];
-    cat.querySelector('.no').textContent = `${pad(ci + 1)} / ${pad(CATS.length)}`;
+    const ci = LIVE.findIndex(c => c.key === k), c = LIVE[ci], ws = inCat(k), n = LIVE[(ci + 1) % LIVE.length];
+    cat.querySelector('.no').textContent = `${pad(ci + 1)} / ${pad(LIVE.length)}`;
     cat.querySelector('h2 .en').textContent = c.en; cat.querySelector('h2 .zh').textContent = c.zh;
     cat.querySelector('.desc').innerHTML = c.desc + `<span class="en-line" style="margin-top:.6em">${c.descEn}</span>`;
     if (gen) { gen.remove(); gen = null; }
@@ -298,7 +298,7 @@ if (fine) {
     if (k === 'graphic') {
       const cnt = t => ws.filter(w => w.type === t).length;
       fl.innerHTML = `<button type="button" data-t="all" aria-pressed="true">All 全部<sup>${pad(ws.length)}</sup></button>` +
-        TYPES.map(t => `<button type="button" data-t="${t.key}" aria-pressed="false"${cnt(t.key) ? '' : ' disabled title="整理中 Coming soon"'}>${t.en} ${t.zh}<sup>${pad(cnt(t.key))}</sup></button>`).join('') +
+        TYPES.filter(t => cnt(t.key)).map(t => `<button type="button" data-t="${t.key}" aria-pressed="false">${t.en} ${t.zh}<sup>${pad(cnt(t.key))}</sup></button>`).join('') +
         `<span class="sort" role="group" aria-label="Sort 排序"><span>Sort 排序</span><button type="button" data-s="new" aria-pressed="true">Newest 新到舊</button><button type="button" data-s="old" aria-pressed="false">Oldest 舊到新</button></span>`;
       sortCards('new');
     }
@@ -309,7 +309,7 @@ if (fine) {
     const wm = location.hash.match(/^#work\/([\w-]+)/), work = wm && WORKS.find(w => w.slug === wm[1]);
     const back = !!caseOpen && !work;
     if (back) hideCase();
-    const m = work ? [0, work.cat] : location.hash.match(/^#(?:works\/)?(\w+)(?:\/(\w+))?/), k = m && CATS.some(c => c.key === m[1]) ? m[1] : null;
+    const m = work ? [0, work.cat] : location.hash.match(/^#(?:works\/)?(\w+)(?:\/(\w+))?/), k = m && LIVE.some(c => c.key === m[1]) ? m[1] : null;
     // 開關作品時，底下的列表（篩選、排序、捲動位置）保持原樣
     if (k && k === catOpen && (work || back)) { if (work) open(WORKS.indexOf(work)); return; }
     if (k) {

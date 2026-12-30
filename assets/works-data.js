@@ -106,8 +106,8 @@ const WORKS = [
      {src:'img/ethereal/ethereal-08.jpg', alt:'燃燒中的盤香', half:1},
      {src:'img/ethereal/ethereal-07.jpg', alt:'以手機透過 OSC 即時控制粒子影像', half:1}
    ]},
-  /* unlisted:1＝不出現在分類列表，只有直接開網址才看得到；取得同意後拿掉就會上架 */
-  {cat:'vj', unlisted:1, slug:'off-center-resonance', zh:'非對稱共鳴', en:'Off-Center Resonance', cover:'img/ocr/intro-kick.jpg', detail:'',
+  /* unlisted:1＝不出現在分類列表，只有直接開網址才看得到 */
+  {cat:'vj', slug:'off-center-resonance', zh:'非對稱共鳴', en:'Off-Center Resonance', cover:'img/ocr/intro-kick.jpg', detail:'',
    meta:'VJ 展演影像／2026。L 型投影（牆面與地面）、64 聲道沉浸式聲響展演。影像創作：開場（與呂孟瑾共同創作）、《itch》、《漩》。影片為節錄，畫面上半為牆面，下半為地面。',
    metaEn:'VJ performance visuals, 2026. L-shaped projection across wall and floor, 64-channel immersive sound performance. Visuals for the intro (co-created with 呂孟瑾), itch and 漩. Videos are excerpts, showing the wall above and the floor below.',
    gallery:[
