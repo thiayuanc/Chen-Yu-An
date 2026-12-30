@@ -97,8 +97,8 @@ const WORKS = [
    ]},
   {cat:'video', slug:'re-reservoir', zh:'再·蓄', en:'Re-Reservoir', cover:'img/rr/rr-viewer-film.jpg', detail:'',
    video:'img/rr/doc-v3.mp4', poster:'img/rr/doc-cover-v3.jpg',
-   meta:'錄像裝置／2026。單頻道錄像 3 分 10 秒、日文旁白、中英字幕；A3 輸出；B5 文本書。手持 2D 掃描、負片影像、AI 影像生成。',
-   metaEn:'Video installation, 2026. Single-channel video, 3 min 10 sec, Japanese narration with Chinese and English subtitles; A3 prints; B5 artist book. Handheld 2D scanning, negative imagery, AI image-to-video.',
+   meta:'單頻道錄像，3 分 10 秒，2026',
+   metaEn:'Single-channel video, 3 min 10 sec, 2026',
    gallery:[
      {label:'原片　3 分 10 秒', en:'Original Film'},
      {video:'img/rr/film.mp4', poster:'img/rr/film-cover.jpg', alt:'再·蓄 原片'},
