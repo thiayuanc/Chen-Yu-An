@@ -107,7 +107,7 @@ const WORKS = [
      {src:'img/rr/rr-film-map.jpg', alt:'錄像投影：扭曲的文獻與圖樣', half:1},
      {src:'img/rr/rr-film-clock.jpg', alt:'錄像投影：錶面的掃描影像', half:1},
      {label:'展出紀錄', en:'Exhibition'},
-     {src:'img/rr/rr-wall-v2.jpg', alt:'再·蓄 展出紀錄：牆面上的 A3 輸出', wide:1},
+     {src:'img/rr/rr-wall-v3.jpg', alt:'再·蓄 展出紀錄：牆面上的 A3 輸出', wide:1},
      {src:'img/rr/rr-viewer-wall.jpg', alt:'觀看牆面上的 A3 輸出', half:1},
      {src:'img/rr/rr-letter-v2.jpg', alt:'A3 輸出：明治時期公文的掃描影像', half:1},
      {src:'img/rr/rr-scan-text-v2.jpg', alt:'局部：手持掃描造成的文字扭曲', half:1},
