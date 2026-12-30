@@ -242,7 +242,7 @@ if (fine) {
     const aw = cs.querySelector('.case-awards');
     aw.hidden = !(w.awards && w.awards.length);
     aw.innerHTML = (w.awards || []).map(a => { const k = a.k || a, im = `<img src="${AWARDS[k].src}" alt="${AWARDS[k].alt}">`; return a.url ? `<a href="${a.url}" target="_blank" rel="noopener" title="查看得獎頁面">${im}</a>` : im; }).join('');
-    cs.querySelector('.gal').innerHTML = (w.gallery || []).map(g => g.label ? `<p class="gal-label"><span>${g.en}</span>${g.label}${g.ex ? '<b class="ex">Excerpt 節錄</b>' : ''}</p>` : g.video ? `<video class="gv${g.full ? ' full' : ''}" controls playsinline preload="none" poster="${g.poster}" src="${g.video}" aria-label="${g.alt}"></video>` : `<img src="${g.src}" alt="${g.alt}" loading="lazy"${g.wide ? ' class="wide"' : g.side ? ' class="side"' : g.half ? ' class="half"' : g.hp ? ' class="hp"' : g.q ? ' class="q"' : g.t ? ' class="t"' : g.ts ? ' class="ts"' : ''}>`).join('');
+    cs.querySelector('.gal').innerHTML = (w.gallery || []).map(g => g.label ? `<p class="gal-label"><span>${g.en}</span>${g.label}${g.ex ? '<b class="ex">Excerpt 節錄</b>' : ''}</p>` : g.video ? `<video class="gv${g.full ? ' full' : ''}" controls playsinline preload="none" poster="${g.poster}" src="${g.video}" aria-label="${g.alt}"></video>` : `<img src="${g.src}" alt="${g.alt}" loading="lazy"${g.wide ? ' class="wide"' : g.side ? ' class="side"' : g.half ? ' class="half"' : g.hp ? ' class="hp"' : g.q ? ' class="q"' : g.t ? ' class="t"' : g.ts ? ' class="ts"' : g.sp ? ' class="sp"' : ''}>`).join('');
     cs.scrollTop = 0;
     gsap.set(cs, {visibility:'visible'});
     gsap.to(cs, {clipPath:'inset(0% 0 0 0)', duration:reduce ? 0 : .9, ease:'expo.inOut', overwrite:true});
