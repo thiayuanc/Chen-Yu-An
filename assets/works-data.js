@@ -95,6 +95,20 @@ const WORKS = [
      {src:'img/product/airpods-photo-boxes.jpg', alt:'cynthia© 牛皮紙盒出貨包裝', ts:1},
      {src:'img/product/airpods-photo-labels.jpg', alt:'cynthia© 品牌貼紙', ts:1}
    ]},
+  {cat:'video', slug:'re-reservoir', zh:'再·蓄', en:'Re-Reservoir', cover:'img/rr/rr-projection.jpg', detail:'',
+   video:'img/rr/doc.mp4', poster:'img/rr/doc-poster.jpg',
+   meta:'錄像裝置／2026。單頻道錄像 3 分 10 秒、日文旁白、中英字幕；A3 輸出；B5 文本書。手持 2D 掃描、負片影像、AI 影像生成。',
+   metaEn:'Video installation, 2026. Single-channel video, 3 min 10 sec, Japanese narration with Chinese and English subtitles; A3 prints; B5 artist book. Handheld 2D scanning, negative imagery, AI image-to-video.',
+   gallery:[
+     {label:'原片　3 分 10 秒', en:'Original Film'},
+     {video:'img/rr/film.mp4', poster:'img/rr/film-poster.jpg', alt:'再·蓄 原片'},
+     {label:'展出紀錄', en:'Exhibition'},
+     {src:'img/rr/rr-wall.jpg', alt:'再·蓄 展出紀錄：牆面上的 A3 輸出', wide:1},
+     {src:'img/rr/rr-letter.jpg', alt:'A3 輸出：明治時期公文的掃描影像', half:1},
+     {src:'img/rr/rr-scan-text.jpg', alt:'局部：手持掃描造成的文字扭曲', half:1},
+     {src:'img/rr/rr-prints.jpg', alt:'A3 輸出：扭曲的歷史影像', half:1},
+     {src:'img/rr/rr-book.jpg', alt:'B5 文本書《再·蓄》封面', half:1}
+   ]},
   {cat:'video', slug:'ethereal-currents', zh:'靈息流變', en:'Ethereal Currents', cover:'img/ethereal/ethereal-06.jpg', detail:'',
    video:'img/ethereal/ethereal-currents-1min.mp4', poster:'img/ethereal/ethereal-poster.jpg',
    meta:'錄像裝置、音像表演／2025。TouchDesigner 粒子影像、手機 OSC 即時控制、投影、香爐、盤香、衣物、紅布、LED 展示燈。',
