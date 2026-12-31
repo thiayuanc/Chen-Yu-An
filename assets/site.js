@@ -242,7 +242,7 @@ if (fine) {
     const aw = cs.querySelector('.case-awards');
     aw.hidden = !(w.awards && w.awards.length);
     aw.innerHTML = (w.awards || []).map(a => { const k = a.k || a, im = `<img src="${AWARDS[k].src}" alt="${AWARDS[k].alt}">`; return a.url ? `<a href="${a.url}" target="_blank" rel="noopener" title="查看得獎頁面">${im}</a>` : im; }).join('');
-    cs.querySelector('.gal').innerHTML = (w.gallery || []).map(g => g.label ? `<p class="gal-label"><span>${g.en}</span>${g.label}${g.ex ? '<b class="ex">Excerpt 節錄</b>' : ''}</p>` : g.video ? `<video class="gv${g.full ? ' full' : ''}" controls playsinline preload="none" poster="${g.poster}" src="${g.video}" aria-label="${g.alt}"></video>` : `<img src="${g.src}" alt="${g.alt}" loading="lazy"${g.wide ? ' class="wide"' : g.side ? ' class="side"' : g.half ? ' class="half"' : g.hp ? ' class="hp"' : g.q ? ' class="q"' : g.t ? ' class="t"' : g.ts ? ' class="ts"' : g.sp ? ' class="sp"' : ''}>`).join('');
+    cs.querySelector('.gal').innerHTML = (w.coverCap ? `<p class="cover-cap">${w.coverCap}</p>` : '') + (w.gallery || []).map(g => g.track ? `<div class="gal-track"><i>${g.track}</i><div><h3>${g.zh}${g.ex ? '<b class="ex">Excerpt 節錄</b>' : ''}</h3><p class="by">${g.by}</p></div><div class="tx"><p>${g.text}</p><p class="en-line">${g.textEn}</p></div></div>` : g.label ? `<p class="gal-label"><span>${g.en}</span>${g.label}${g.ex ? '<b class="ex">Excerpt 節錄</b>' : ''}</p>` : g.video ? `<video class="gv${g.full ? ' full' : ''}" controls playsinline preload="none" poster="${g.poster}" src="${g.video}" aria-label="${g.alt}"></video>` : `<img src="${g.src}" alt="${g.alt}" loading="lazy"${g.wide ? ' class="wide"' : g.side ? ' class="side"' : g.half ? ' class="half"' : g.hp ? ' class="hp"' : g.q ? ' class="q"' : g.t ? ' class="t"' : g.ts ? ' class="ts"' : g.sp ? ' class="sp"' : ''}>`).join('');
     cs.scrollTop = 0;
     gsap.set(cs, {visibility:'visible'});
     gsap.to(cs, {clipPath:'inset(0% 0 0 0)', duration:reduce ? 0 : .9, ease:'expo.inOut', overwrite:true});
@@ -282,17 +282,19 @@ if (fine) {
     tabs.querySelectorAll('a').forEach(a => a.dataset.k === k ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
     const card = (w, j) => `<button class="card" type="button" data-i="${w.i}" data-t="${w.type || ''}" data-y="${(w.meta.match(/20\d\d/) || ['0'])[0]}">
         <span class="ph"><img src="${w.cover}" alt="${w.zh}" loading="lazy"></span>
-        <span class="cap"><i>${pad(j + 1)}</i><span class="zh">${keep(w.zh)}</span><span class="en">${w.en}</span><span class="m">${w.meta.split('。')[0]}</span></span></button>`;
+        <span class="cap"><i>${pad(j + 1)}</i><span class="zh">${keep(w.zh)}</span><span class="en">${w.en}</span><span class="m">${w.meta.split('。')[0]}</span>${w.tracks ? `<span class="tr">${w.tracks.map(t => `<span><b>${t[0]}</b>音樂：${t[1]}</span>`).join('')}</span>` : ''}</span></button>`;
     grid.innerHTML = ws.length ? ws.map(card).join('')
       : `<div class="empty"><div class="gen-txt"><strong>Coming soon</strong><span>作品整理中</span></div><i class="gen-cap">p5.js · ${GEN_CAP[k]}</i></div>`;
     if (!ws.length) gen = makeGen(k, grid.querySelector('.empty'));
     // 平面設計的小分類按鈕
-    fl.hidden = k !== 'graphic';
-    if (k === 'graphic') {
+    const sortUI = `<span class="sort" role="group" aria-label="Sort 排序"><span>Sort 排序</span><button type="button" data-s="new" aria-pressed="true">Newest 新到舊</button><button type="button" data-s="old" aria-pressed="false">Oldest 舊到新</button></span>`;
+    // 兩件以上的分類都有排序，只有一件時不顯示
+    fl.hidden = ws.length < 2;
+    fl.innerHTML = '';
+    if (!fl.hidden) {
       const cnt = t => ws.filter(w => w.type === t).length;
-      fl.innerHTML = `<button type="button" data-t="all" aria-pressed="true">All 全部<sup>${pad(ws.length)}</sup></button>` +
-        TYPES.filter(t => cnt(t.key)).map(t => `<button type="button" data-t="${t.key}" aria-pressed="false">${t.en} ${t.zh}<sup>${pad(cnt(t.key))}</sup></button>`).join('') +
-        `<span class="sort" role="group" aria-label="Sort 排序"><span>Sort 排序</span><button type="button" data-s="new" aria-pressed="true">Newest 新到舊</button><button type="button" data-s="old" aria-pressed="false">Oldest 舊到新</button></span>`;
+      fl.innerHTML = (k === 'graphic' ? `<button type="button" data-t="all" aria-pressed="true">All 全部<sup>${pad(ws.length)}</sup></button>` +
+        TYPES.filter(t => cnt(t.key)).map(t => `<button type="button" data-t="${t.key}" aria-pressed="false">${t.en} ${t.zh}<sup>${pad(cnt(t.key))}</sup></button>`).join('') : '') + sortUI;
       sortCards('new');
     }
     next.href = '#' + n.key;

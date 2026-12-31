@@ -200,6 +200,18 @@ figure.portrait{position:sticky;top:96px;margin:0}
 .gal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
 .case .gal .gal-label{grid-column:1/-1;margin:56px 0 4px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--ui);font-size:12px;letter-spacing:.12em;color:var(--signal)}
 .case .gal .gal-label .ex{display:inline-block;margin-left:14px;padding:2px 9px;border:1px solid currentColor;border-radius:99px;font-weight:400;letter-spacing:.06em;white-space:nowrap}
+/* 一件作品裡有多首曲目：每首有自己的標題、作曲者與說明 */
+.gal .gal-track{grid-column:1/-1;display:grid;grid-template-columns:2.4em minmax(0,1fr) minmax(0,1fr);gap:12px 32px;margin:72px 0 12px;padding-top:32px;border-top:1px solid var(--line)}
+.gal-track>i{font-style:normal;font-family:var(--ui);font-size:13px;color:var(--signal);padding-top:.7em}
+.gal-track h3{font-family:var(--zh);font-weight:600;font-size:clamp(20px,2.3vw,32px);line-height:1.25;margin:0}
+.gal-track .ex{display:inline-block;vertical-align:middle;margin-left:14px;padding:3px 10px;border:1px solid var(--signal);border-radius:99px;font-family:var(--ui);font-size:12px;font-weight:400;letter-spacing:.06em;color:var(--signal);white-space:nowrap}
+.gal-track .by{font-family:var(--zh);font-size:16px;margin-top:10px}
+.gal-track .tx p{font-family:var(--zh);font-size:15px;line-height:1.9;margin:0 0 10px}
+.gal-track .tx .en-line{font-family:var(--ui);font-size:14px;line-height:1.7;color:var(--steel)}
+.gal .cover-cap{grid-column:1/-1;margin:0;font-family:var(--zh);font-size:14px;color:var(--steel)}
+.card .cap .tr{grid-column:2;display:grid;gap:4px;margin-top:12px;font-family:var(--zh);font-size:14px;color:var(--steel)}
+.card .tr b{font-weight:600;color:var(--bone);margin:0 1em 0 0}
+@media (max-width:760px){.gal .gal-track{grid-template-columns:2em minmax(0,1fr)}.gal-track .tx{grid-column:1/-1}}
 .case .gal .gal-label span{text-transform:uppercase;margin-right:12px}
 .case .gal img{width:100%;margin:0;aspect-ratio:3/4;object-fit:cover;grid-column:span 4}
 .case .gal img.half{grid-column:span 6;aspect-ratio:4/3}

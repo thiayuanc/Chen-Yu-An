@@ -94,9 +94,9 @@ const WORKS = [
      {src:'img/product/airpods-photo-boxes.jpg', alt:'cynthia© 牛皮紙盒出貨包裝', ts:1},
      {src:'img/product/airpods-photo-labels.jpg', alt:'cynthia© 品牌貼紙', ts:1}
    ]},
-  {cat:'video', slug:'re-reservoir', zh:'再·蓄', en:'Re-Reservoir', cover:'img/rr/rr-viewer-film.jpg', detail:'',
+  {cat:'video', slug:'re-reservoir', zh:'再·蓄', en:'Re-Reservoir', cover:'img/rr/rr-cover-text.jpg', detail:'',
    video:'img/rr/doc-v4.mp4', poster:'img/rr/doc-cover-v3.jpg',
-   meta:'單頻道錄像，3 分 10 秒，2026',
+   meta:'單頻道錄像／3 分 10 秒／2026',
    metaEn:'Single-channel video, 3 min 10 sec, 2026',
    gallery:[
      {label:'原片　3 分 10 秒', en:'Original Film'},
@@ -136,19 +136,27 @@ const WORKS = [
      {src:'img/ethereal/ethereal-07.jpg', alt:'以手機透過 OSC 即時控制粒子影像', half:1}
    ]},
   /* unlisted:1＝不出現在分類列表，只有直接開網址才看得到 */
-  {cat:'vj', slug:'off-center-resonance', zh:'非對稱共鳴', en:'Off-Center Resonance', cover:'img/ocr/itch-cover.jpg', detail:'',
+  {cat:'vj', slug:'off-center-resonance', zh:'非對稱共鳴', en:'Off-Center Resonance', cover:'img/ocr/itch-cover-blue.jpg', detail:'',
+   coverCap:'《itch》　音樂：程典　影像：陳昱安',
+   tracks:[['開場《Off-Center Resonance》','王子萱'], ['《itch》','程典'], ['《漩》','陳芊妮']],
    meta:'VJ 展演影像／2026。L 型投影（牆面與地面）、64 聲道沉浸式聲響展演。影像創作：開場（與呂孟瑾共同創作）、《itch》、《漩》。影片為節錄，畫面上半為牆面，下半為地面。',
    metaEn:'VJ performance visuals, 2026. L-shaped projection across wall and floor, 64-channel immersive sound performance. Visuals for the intro (co-created with 呂孟瑾), itch and 漩. Videos are excerpts, showing the wall above and the floor below.',
    gallery:[
-     {label:'開場　音樂：王子萱　影像：陳昱安、呂孟瑾', en:'Intro — Off-Center Resonance', ex:1},
+     {track:'01', zh:'開場《Off-Center Resonance》', by:'音樂：王子萱　影像：陳昱安、呂孟瑾', ex:1,
+      text:'開場以文字作為線索，隨節拍依序疊加 KICK、BASS、SUBBASS、GRANULAR 與 GLITCH，讓每一層聲音對應一種影像質地，最後匯集為作品名稱。',
+      textEn:'The intro uses words as cues. KICK, BASS, SUBBASS, GRANULAR and GLITCH are layered in turn on the beat, each layer of sound paired with its own visual texture, before converging into the title.'},
      {video:'img/ocr/intro.mp4?v=3', full:1, poster:'img/ocr/intro-poster.jpg?v=3', alt:'非對稱共鳴 開場 影片'},
      {src:'img/ocr/intro-subbass.jpg', alt:'開場現場：紫色流體紋理延伸至地面', side:1},
      {src:'img/ocr/intro-glitch.jpg', alt:'開場現場：藍綠色光影', side:1},
-     {label:'音樂：程典　影像：陳昱安', en:'itch', ex:1},
+     {track:'02', zh:'《itch》', by:'音樂：程典　影像：陳昱安', ex:1,
+      text:'《itch》以 2000 年代的數位訊號美學回應 Techno House 的節奏，運用雜訊、掃描線與變形的人體頭像，呈現訊號持續干擾身體的狀態。',
+      textEn:'itch answers a Techno House rhythm with the digital-signal aesthetics of the 2000s, using noise, scan lines and distorted human heads to show a body under constant interference.'},
      {video:'img/ocr/itch.mp4?v=3', full:1, poster:'img/ocr/itch-poster.jpg?v=3', alt:'itch 影片'},
      {src:'img/ocr/itch-lines.jpg', alt:'itch 現場：黑白訊號線條', side:1},
      {src:'img/ocr/itch-red.jpg', alt:'itch 現場：紅色數位頭像', side:1},
-     {label:'音樂：陳芊妮　影像：陳昱安', en:'漩', ex:1},
+     {track:'03', zh:'《漩》', by:'音樂：陳芊妮　影像：陳昱安', ex:1,
+      text:'《漩》以海的意象出發，光束與煙霧般的軌跡隨鼓點旋轉、擴散，回應合成器層層堆疊的聲響。',
+      textEn:'漩 (vortex) begins with the image of the sea. Beams and smoke-like trails spin and spread with the drums, responding to the layered synthesizers.'},
      {video:'img/ocr/xuan.mp4?v=3', full:1, poster:'img/ocr/xuan-poster.jpg?v=3', alt:'漩 影片'},
      {src:'img/ocr/xuan-white.jpg', alt:'漩 現場：白色光束', side:1},
      {src:'img/ocr/xuan-red.jpg', alt:'漩 現場：紅色地面與光束', side:1}
