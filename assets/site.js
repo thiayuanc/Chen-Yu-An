@@ -281,7 +281,7 @@ if (fine) {
     if (gen) { gen.remove(); gen = null; }
     tabs.querySelectorAll('a').forEach(a => a.dataset.k === k ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
     const card = (w, j) => `<button class="card" type="button" data-i="${w.i}" data-t="${w.type || ''}" data-y="${(w.meta.match(/20\d\d/) || ['0'])[0]}">
-        <span class="ph"><img src="${w.cover}" alt="${w.zh}" loading="lazy"></span>
+        <span class="ph"><img src="${w.cover}" alt="${w.zh}" loading="lazy"${w.coverPos ? ` style="object-position:${w.coverPos}"` : ''}></span>
         <span class="cap"><i>${pad(j + 1)}</i><span class="zh">${keep(w.zh)}</span><span class="en">${w.en}</span><span class="m">${w.meta.split('。')[0]}</span>${w.tracks ? `<span class="tr">${w.tracks.map(t => `<span><b>${t[0]}</b>音樂：${t[1]}</span>`).join('')}</span>` : ''}</span></button>`;
     grid.innerHTML = ws.length ? ws.map(card).join('')
       : `<div class="empty"><div class="gen-txt"><strong>Coming soon</strong><span>作品整理中</span></div><i class="gen-cap">p5.js · ${GEN_CAP[k]}</i></div>`;

@@ -94,7 +94,7 @@ const WORKS = [
      {src:'img/product/airpods-photo-boxes.jpg', alt:'cynthia© 牛皮紙盒出貨包裝', ts:1},
      {src:'img/product/airpods-photo-labels.jpg', alt:'cynthia© 品牌貼紙', ts:1}
    ]},
-  {cat:'video', slug:'re-reservoir', zh:'再·蓄', en:'Re-Reservoir', cover:'img/rr/rr-cover-text.jpg', detail:'',
+  {cat:'video', slug:'re-reservoir', zh:'再·蓄', en:'Re-Reservoir', cover:'img/rr/rr-cover-negative.jpg', coverPos:'left', detail:'',
    video:'img/rr/doc-v4.mp4', poster:'img/rr/doc-cover-v3.jpg',
    meta:'單頻道錄像／3 分 10 秒／2026',
    metaEn:'Single-channel video, 3 min 10 sec, 2026',
