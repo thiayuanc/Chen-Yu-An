@@ -180,7 +180,7 @@ if (fine) {
   const list = document.querySelector('.works .list');
   const inCat = k => WORKS.map((w, i) => ({...w, i})).filter(w => w.cat === k && !w.unlisted);
   // 還沒有作品的分類、小分類、服務連結先不顯示；在 WORKS 加入作品後會自動出現
-  const LIVE = CATS.filter(c => c.feature || inCat(c.key).length);
+  const LIVE = CATS.filter(c => inCat(c.key).length);
   // 標題裡「」內的字不拆行，換行時整組一起到下一排
   const keep = t => t.replace(/「[^」]*」/g, m => `<span class="nb">${m}</span>`);
   const pad = n => String(n).padStart(2, '0');
@@ -191,7 +191,7 @@ if (fine) {
   if (!list) return;
 
   LIVE.forEach((c, ci) => {
-    const ws = inCat(c.key), cover = (ws[0] && ws[0].cover) || (c.feature && c.feature.poster), count = ws.length + (c.feature ? 1 : 0);
+    const ws = inCat(c.key), cover = ws[0] && ws[0].cover, count = ws.length;
     const a = document.createElement('a');
     a.className = 'row'; a.href = '#' + c.key; a.setAttribute('role','listitem'); a.dataset.cover = cover || '';
     a.innerHTML = `<span class="t"><span class="idx">${pad(ci + 1)}</span><span class="zh">${c.zh}</span><span class="en">${c.en}</span></span>
@@ -271,7 +271,7 @@ if (fine) {
   /* ---------- 分類頁（works.html#類別） ---------- */
   const cat = document.getElementById('cat'), grid = cat.querySelector('.grid'), tabs = cat.querySelector('.cat-tabs'), next = cat.querySelector('.cat-next'), fl = cat.querySelector('.filters');
   let catOpen = null, gen = null;
-  const GEN_CAP = {video:'scanline', interactive:'particle field', vj:'VJ footage · slit-scan'};
+  const GEN_CAP = {video:'scanline', interactive:'particle field', vj:'beat envelope'};
   tabs.innerHTML = LIVE.map(c => `<a href="#${c.key}" data-k="${c.key}">${c.en}　${c.zh}</a>`).join('');
   function fill(k){
     const ci = LIVE.findIndex(c => c.key === k), c = LIVE[ci], ws = inCat(k), n = LIVE[(ci + 1) % LIVE.length];
@@ -283,16 +283,9 @@ if (fine) {
     const card = (w, j) => `<button class="card" type="button" data-i="${w.i}" data-t="${w.type || ''}" data-y="${(w.meta.match(/20\d\d/) || ['0'])[0]}">
         <span class="ph"><img src="${w.cover}" alt="${w.zh}" loading="lazy"></span>
         <span class="cap"><i>${pad(j + 1)}</i><span class="zh">${keep(w.zh)}</span><span class="en">${w.en}</span><span class="m">${w.meta.split('。')[0]}</span></span></button>`;
-    if (c.feature) {
-      const f = c.feature;
-      grid.innerHTML = `<figure class="feat"><div class="stage"><span class="stage-hint">滑過：拉伸畫面　按住：定格重複<span class="en-line">Hover to stretch · hold to stutter</span></span><i class="gen-cap">p5.js · live footage</i></div>
-        <figcaption class="cap"><i>01</i><span class="zh">${f.zh}</span><span class="en">${f.en}</span><span class="m">${f.meta}</span></figcaption></figure>` + ws.map((w, j) => card(w, j + 1)).join('');
-      gen = makeGen(k, grid.querySelector('.stage'));
-    } else {
     grid.innerHTML = ws.length ? ws.map(card).join('')
       : `<div class="empty"><div class="gen-txt"><strong>Coming soon</strong><span>作品整理中</span></div><i class="gen-cap">p5.js · ${GEN_CAP[k]}</i></div>`;
     if (!ws.length) gen = makeGen(k, grid.querySelector('.empty'));
-    }
     // 平面設計的小分類按鈕
     fl.hidden = k !== 'graphic';
     if (k === 'graphic') {
@@ -393,21 +386,6 @@ function makeGen(k, el){
       pts = []; const g = 26;
       for (let y = g / 2; y < H; y += g) for (let x = g / 2; x < W; x += g) pts.push({hx:x, hy:y, x, y, vx:0, vy:0});
     };
-    // VJ 分類：用自己的 VJ 片段當素材（同資料夾的 vj-01.mp4）
-    let vid = null, vidOk = false, held = false, holdT = 0;
-    if (k === 'vj') {
-      vid = document.createElement('video');
-      vid.src = 'vj-01.mp4'; vid.muted = true; vid.loop = true; vid.playsInline = true; vid.preload = 'auto';
-      vid.setAttribute('muted', ''); vid.setAttribute('playsinline', '');
-      vid.addEventListener('loadeddata', () => { vidOk = true; if (reduce) p.redraw(); });
-      vid.play().catch(() => {});
-      const down = () => { held = true; over = true; holdT = vid.currentTime; };
-      const up = () => { held = false; };
-      el.addEventListener('pointerdown', down);
-      ['pointerup', 'pointercancel', 'pointerleave'].forEach(e => el.addEventListener(e, up));
-      const rm = p.remove.bind(p);
-      p.remove = () => { vid.pause(); vid.removeAttribute('src'); vid.load(); rm(); };
-    }
     p.setup = () => {
       size();
       const c = p.createCanvas(W, H); c.parent(el);
@@ -452,28 +430,6 @@ function makeGen(k, el){
       // VJ：120 BPM 的節拍包絡，游標左右改變頻率
       vj(){
         const t = p.millis() * .001, beat = (t * 2) % 1, env = Math.exp(-beat * 5);
-        if (vidOk && vid.videoWidth) {
-          // 平常：完整播放 VJ 片段
-          // 滑過：游標那一欄往右拉長、那一列橫向拉成光帶，跟著 120 BPM 的節拍伸縮
-          // 按住：定格重複（每半拍跳回按下的那一刻），重拍時反相閃一下
-          const ctx = p.drawingContext, vw = vid.videoWidth, vh = vid.videoHeight;
-          const s = Math.max(W / vw, H / vh), sw = W / s, sh = H / s, sx = (vw - sw) / 2, sy = (vh - sh) / 2;
-          if (held && (vid.currentTime - holdT > .25 || vid.currentTime < holdT)) vid.currentTime = holdT;
-          ctx.drawImage(vid, sx, sy, sw, sh, 0, 0, W, H);
-          if (inside()) {
-            const cx = p.mouseX, cy = p.mouseY;
-            const vx = Math.min(vw - 1, Math.max(0, sx + cx / s)), vy = Math.min(vh - 1, Math.max(0, sy + cy / s));
-            ctx.drawImage(vid, vx, sy, 1, sh, cx, 0, W * (.12 + .22 * env), H);
-            const band = 4 + 28 * env;
-            ctx.drawImage(vid, sx, vy, sw, 1, 0, cy - band / 2, W, band);
-            p.stroke(...C.sig, 220); p.strokeWeight(1);
-            p.line(cx, 0, cx, H); p.line(0, cy, W, cy);
-          }
-          if (held && env > .55) {
-            ctx.save(); ctx.globalCompositeOperation = 'difference'; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); ctx.restore();
-          }
-          return;
-        }
         const fr = inside() ? p.map(p.mouseX, 0, W, 1, 6) : 2.5;
         p.background(...C.bg);
         const n = 72, bw = W / n;

@@ -13,8 +13,7 @@ const CATS = [
    descEn:'Works completed by the viewer’s movement, between sensors, code and physical material.'},
   {key:'vj', en:'VJ Design', zh:'VJ 設計',
    desc:'現場即時影像。為音樂與空間設計的視覺系統，在演出中生成與變化。',
-   descEn:'Live visuals, systems designed for music and space that change in real time.',
-   feature:{video:'vj-01.mp4', poster:'vj-poster.jpg', zh:'現場影像', en:'Live Visuals', meta:'VJ 設計／即時影像'}}
+   descEn:'Live visuals, systems designed for music and space that change in real time.'}
 ];
 
 /* slug＝作品自己的網址：works.html#work/slug，每件不能重複，上線後不要改 */
@@ -137,7 +136,7 @@ const WORKS = [
      {src:'img/ethereal/ethereal-07.jpg', alt:'以手機透過 OSC 即時控制粒子影像', half:1}
    ]},
   /* unlisted:1＝不出現在分類列表，只有直接開網址才看得到 */
-  {cat:'vj', slug:'off-center-resonance', zh:'非對稱共鳴', en:'Off-Center Resonance', cover:'img/ocr/intro-kick.jpg', detail:'',
+  {cat:'vj', slug:'off-center-resonance', zh:'非對稱共鳴', en:'Off-Center Resonance', cover:'img/ocr/itch-cover.jpg', detail:'',
    meta:'VJ 展演影像／2026。L 型投影（牆面與地面）、64 聲道沉浸式聲響展演。影像創作：開場（與呂孟瑾共同創作）、《itch》、《漩》。影片為節錄，畫面上半為牆面，下半為地面。',
    metaEn:'VJ performance visuals, 2026. L-shaped projection across wall and floor, 64-channel immersive sound performance. Visuals for the intro (co-created with 呂孟瑾), itch and 漩. Videos are excerpts, showing the wall above and the floor below.',
    gallery:[
