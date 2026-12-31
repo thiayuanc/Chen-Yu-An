@@ -96,12 +96,12 @@ const WORKS = [
      {src:'img/product/airpods-photo-labels.jpg', alt:'cynthia© 品牌貼紙', ts:1}
    ]},
   {cat:'video', slug:'re-reservoir', zh:'再·蓄', en:'Re-Reservoir', cover:'img/rr/rr-viewer-film.jpg', detail:'',
-   video:'img/rr/doc-v3.mp4', poster:'img/rr/doc-cover-v3.jpg',
+   video:'img/rr/doc-v4.mp4', poster:'img/rr/doc-cover-v3.jpg',
    meta:'單頻道錄像，3 分 10 秒，2026',
    metaEn:'Single-channel video, 3 min 10 sec, 2026',
    gallery:[
      {label:'原片　3 分 10 秒', en:'Original Film'},
-     {video:'img/rr/film.mp4', poster:'img/rr/film-cover.jpg', alt:'再·蓄 原片'},
+     {video:'img/rr/film-v2.mp4', poster:'img/rr/film-cover.jpg', alt:'再·蓄 原片'},
      {label:'錄像投影', en:'Projection'},
      {src:'img/rr/rr-viewer-film.jpg', alt:'再·蓄 展出紀錄：觀看錄像投影', wide:1},
      {src:'img/rr/rr-film-map.jpg', alt:'錄像投影：扭曲的文獻與圖樣', half:1},
