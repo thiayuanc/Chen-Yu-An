@@ -317,3 +317,7 @@ header.solid{mix-blend-mode:normal;background:var(--oxblood);border-bottom:1px s
 .case h3{padding-right:130px}
 @media (max-width:400px){header nav{gap:9px;font-size:13px}header .logo img{width:66px}}
 @media (max-width:340px){header nav{gap:7px;font-size:12px}}
+/* 關閉鈕放在固定的底色列上，內文捲動時從底下通過，不會和按鈕疊在一起 */
+.case::before{content:"";display:block;position:sticky;top:0;z-index:1;height:64px;margin-bottom:-64px;background:var(--oxblood);border-bottom:1px solid var(--line)}
+.case .close{top:12px}
+.case h3{padding-right:0}
