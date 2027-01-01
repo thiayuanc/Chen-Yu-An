@@ -47,7 +47,7 @@ const WORKS = [
    hero:'img/heart/heart-mockup.jpg',
    gallery:[
      {src:'img/heart/heart-poster-1.jpg', alt:'境由心起 海報一（愛／受）局部', wide:1},
-     {src:'img/heart/heart-poster-2.jpg', alt:'境由心起 海報二（憂／優）局部', wide:1},
+     {src:'img/heart/heart-poster-2.jpg', alt:'境由心起 海報二（憂／懮）局部', wide:1},
      {src:'img/heart/heart-poster-3.jpg', alt:'境由心起 海報三（忍／刃）局部', wide:1},
      {src:'img/heart/heart-process-1.jpg', alt:'製作素材：紅色毛線與圖釘'},
      {src:'img/heart/heart-process-2.jpg', alt:'製作過程：毛線與圖釘固定'},
